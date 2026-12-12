@@ -12,6 +12,7 @@
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Google Cloud Run](https://img.shields.io/badge/Google_Cloud-Cloud%20Run%20%7C%20Cloud%20Build-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)](https://cloud.google.com/run)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20Workers%20AI-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Google Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash_%7C_Autonomous_Tools-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
 [![Vitest](https://img.shields.io/badge/Vitest-3.2%20(90%2F90%20Passed)-729B1B?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![GreenOps Paper](https://img.shields.io/badge/Semantic_Contract-T01--T20%20(20%2F20%20Passed)-059669?style=for-the-badge)](src/contracts/greenopsContract.ts)
@@ -394,6 +395,27 @@ const response = await ai.models.generateContent({
 ### 4. Model Strategy: Sub-Second Latency vs. Deep Portfolio Reasoning
 * **`gemini-2.5-flash` (Default):** Delivers sub-second inference latency, essential for intercepting CI/CD webhooks without delaying developer commit workflows.
 * **`gemini-2.5-pro` (Configurable via `GEMINI_MODEL`):** Available for complex, enterprise-wide multi-cloud portfolio analysis across hundreds of concurrent pipelines.
+
+---
+
+## 🟠 Unified Cloudflare Workers + Workers AI + Google Gemini Architecture
+
+GreenOps runs both on **Cloudflare's unified developer platform** (`src/worker.ts` + `wrangler.jsonc`) and **Google Cloud Run**, combining **Cloudflare Workers AI** edge inference with **Google Gemini 2.5 Flash** autonomous tool calling:
+
+* **Single Unified Edge Deployment (`wrangler deploy`):** Serves the built React 19 SPA (`./dist` via Workers Static Assets) and all `/api/*` REST endpoints from one Worker across Cloudflare's global edge network.
+* **Serverless Edge AI (`env.AI.run`):**
+  * **Edge Classifier (`@cf/meta/llama-3.1-8b-instruct`):** Classifies incoming CI/CD webhooks (`EDGE_FAST_PATH`, `REROUTE_CANDIDATE`, `DEFER_TO_SOLAR_WINDOW`) directly at the edge PoP.
+  * **Edge Reasoning (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`):** Powers `/api/ai-optimize` and `/api/cloudflare/copilot` with structured JSON carbon advisories.
+* **Hybrid Gemini Tool Calling:** When `GEMINI_API_KEY` is configured as a Cloudflare Worker secret (`wrangler secret put GEMINI_API_KEY`), GreenOps also invokes Google Gemini 2.5 Flash for multi-turn autonomous tool calling (`inspectRegionalGridTelemetry`, `evaluateWanEgressVeto`, `dispatchWorkloadMigration`, `escalateP1Hotfix`).
+* **Edge Persistence (`GREENOPS_KV`):** Optional Cloudflare KV binding (`GREENOPS_KV`) persists queue state, carbon thresholds, and SHA-256 CSRD audit blocks across edge invocations.
+
+```bash
+# Local Cloudflare Worker + Workers AI dev server
+npm run cf:dev
+
+# Build React SPA and deploy unified Worker to Cloudflare
+npm run cf:deploy
+```
 
 ---
 

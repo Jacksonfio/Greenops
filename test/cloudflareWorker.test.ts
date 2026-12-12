@@ -1,0 +1,147 @@
+import { describe, it, expect } from 'vitest';
+import worker, { WorkerEnv } from '../src/worker';
+import {
+  runWorkersAiCarbonAdvisory,
+  classifyWorkloadWithWorkersAi,
+  runWorkersAiCopilot,
+  WorkersAiBinding
+} from '../src/services/cloudflareAiService';
+
+function createMockWorkersAi(): WorkersAiBinding {
+  return {
+    async run(model: string) {
+      if (model.includes('8b')) {
+        return {
+          response: JSON.stringify({
+            classification: 'REROUTE_CANDIDATE',
+            confidence: 0.96,
+            rationale: 'Origin grid exceeds threshold; eu-north-1 hydro window is optimal.'
+          })
+        };
+      }
+      return {
+        response: JSON.stringify({
+          recommendation: 'Shift workload to eu-north-1 via Cloudflare edge dispatch.',
+          potentialSavingsKg: 1.92,
+          optimalRegion: 'eu-north-1',
+          actionableSteps: [
+            'Dispatch to eu-north-1 runner pool',
+            'Validate Pareto WAN egress margin',
+            'Seal SHA-256 CSRD audit block'
+          ]
+        })
+      };
+    }
+  };
+}
+
+describe('Cloudflare Workers & Workers AI Integration', () => {
+  it('runs Workers AI carbon advisory with structured output', async () => {
+    const res = await runWorkersAiCarbonAdvisory(createMockWorkersAi(), {
+      originRegion: 'ap-south-1',
+      carbonIntensity: 710,
+      threshold: 250,
+      workloadType: 'docker-build'
+    });
+
+    expect(res.provider).toBe('cloudflare-workers-ai');
+    expect(res.optimalRegion).toBe('eu-north-1');
+    expect(res.potentialSavingsKg).toBe(1.92);
+    expect(res.actionableSteps.length).toBeGreaterThan(0);
+  });
+
+  it('classifies CI/CD workloads on the edge with Workers AI', async () => {
+    const res = await classifyWorkloadWithWorkersAi(createMockWorkersAi(), {
+      repo: 'jackson/greenops-api',
+      branch: 'main',
+      slaTier: 'P2_FEATURE',
+      carbonIntensity: 680,
+      threshold: 250
+    });
+
+    expect(res.provider).toBe('cloudflare-workers-ai');
+    expect(res.classification).toBe('REROUTE_CANDIDATE');
+    expect(res.confidence).toBeGreaterThan(0.9);
+  });
+
+  it('handles Cloudflare Worker /api/health and /api/cloudflare/status', async () => {
+    const env: WorkerEnv = {
+      AI: createMockWorkersAi(),
+      GEMINI_API_KEY: 'test-gemini-key'
+    };
+
+    const healthRes = await worker.fetch(new Request('https://greenops.workers.dev/api/health'), env);
+    expect(healthRes.status).toBe(200);
+    const healthJson = (await healthRes.json()) as any;
+    expect(healthJson.status).toBe('ok');
+    expect(healthJson.aiEngines.cloudflareWorkersAi).toBe(true);
+    expect(healthJson.aiEngines.googleGemini).toBe(true);
+
+    const statusRes = await worker.fetch(new Request('https://greenops.workers.dev/api/cloudflare/status'), env);
+    expect(statusRes.status).toBe(200);
+    const statusJson = (await statusRes.json()) as any;
+    expect(statusJson.workersAiBound).toBe(true);
+    expect(statusJson.hybridGeminiConfigured).toBe(true);
+  });
+
+  it('enqueues workloads in Cloudflare Worker with KV persistence and Workers AI classification', async () => {
+    const kvStore = new Map<string, string>();
+    const env: WorkerEnv = {
+      AI: createMockWorkersAi(),
+      GREENOPS_KV: {
+        async get(key, type) {
+          const val = kvStore.get(key);
+          if (!val) return null;
+          return type === 'json' ? JSON.parse(val) : val;
+        },
+        async put(key, value) {
+          kvStore.set(key, value);
+        }
+      }
+    };
+
+    const enqueueReq = new Request('https://greenops.workers.dev/api/queue/enqueue', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        repo: 'greenops/edge-ci',
+        branch: 'main',
+        awsRegion: 'ap-south-1',
+        slaTier: 'P2_FEATURE',
+        artifactSizeGb: 2.0
+      })
+    });
+
+    const res = await worker.fetch(enqueueReq, env);
+    expect(res.status).toBe(200);
+    const json = (await res.json()) as any;
+    expect(json.status).toBe('enqueued');
+    expect(json.item.workersAiClassification.provider).toBe('cloudflare-workers-ai');
+    expect(json.ledgerBlock.currentHash).toHaveLength(64);
+    expect(kvStore.has('greenops:state')).toBe(true);
+  });
+
+  it('serves /api/ai-optimize and /api/cloudflare/copilot via Workers AI', async () => {
+    const env: WorkerEnv = { AI: createMockWorkersAi() };
+
+    const optRes = await worker.fetch(
+      new Request('https://greenops.workers.dev/api/ai-optimize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ originRegion: 'ap-south-1', carbonIntensity: 710, threshold: 250 })
+      }),
+      env
+    );
+    expect(optRes.status).toBe(200);
+    const optJson = (await optRes.json()) as any;
+    expect(optJson.provider).toBe('cloudflare-workers-ai');
+    expect(optJson.optimalRegion).toBe('eu-north-1');
+
+    const copilotRes = await runWorkersAiCopilot(undefined, {
+      prompt: 'Summarize carbon savings',
+      threshold: 250,
+      queueSize: 3
+    });
+    expect(copilotRes.reply).toContain('GreenOps Edge Copilot');
+  });
+});

@@ -14,6 +14,7 @@ import { globalDeploymentInterceptor } from '../services/deploymentInterceptor';
 import { CODE_DELIVERABLES } from '../data/deliverables';
 import { globalRunnerManager, WorkloadDispatchContract } from '../services/runnerAdapterService';
 import { getGeminiRuntimeStatus } from '../services/geminiService';
+import { WORKERS_AI_REASONING_MODEL, WORKERS_AI_CLASSIFIER_MODEL } from '../services/cloudflareAiService';
 
 export function getHealth(req: Request, res: Response): void {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
@@ -39,6 +40,16 @@ export function getIntegrationsStatus(req: Request, res: Response): void {
       configured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY'),
       model: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
       criticalPathToolCalling: true
+    },
+    cloudflareWorkers: {
+      platform: 'Cloudflare Workers + Workers AI',
+      workerEntrypoint: 'src/worker.ts',
+      configFile: 'wrangler.jsonc',
+      models: {
+        reasoning: WORKERS_AI_REASONING_MODEL,
+        classifier: WORKERS_AI_CLASSIFIER_MODEL
+      },
+      status: 'READY'
     },
     runnerAdapter: {
       status: 'OPERATIONAL',
@@ -170,4 +181,19 @@ export async function executeDemoRun(req: Request, res: Response): Promise<void>
 
 export function getGeminiStatus(req: Request, res: Response): void {
   res.json(getGeminiRuntimeStatus());
+}
+
+export function getCloudflareStatus(req: Request, res: Response): void {
+  res.json({
+    platform: 'Cloudflare Workers + Workers AI',
+    workerEntrypoint: 'src/worker.ts',
+    configFile: 'wrangler.jsonc',
+    models: {
+      reasoning: WORKERS_AI_REASONING_MODEL,
+      classifier: WORKERS_AI_CLASSIFIER_MODEL
+    },
+    unifiedAssetsBinding: 'ASSETS (./dist)',
+    hybridGeminiReady: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY'),
+    status: 'OPERATIONAL'
+  });
 }
