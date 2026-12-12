@@ -1,5 +1,5 @@
 /**
- * OptiGreen Persistent Database Service
+ * GreenOps Persistent Database Service
  * Provides atomic, durable, disk-backed persistence across process restarts
  * and Cloud Run container lifecycles.
  */
@@ -75,7 +75,7 @@ export class PersistentDatabase {
       }
     }
 
-    this.dbFilePath = customPath || path.join(dataDir, 'optigreen_store.json');
+    this.dbFilePath = customPath || path.join(dataDir, 'greenops_store.json');
     this.memoryCache = this.getDefaultSchema();
     this.loadFromDisk();
   }

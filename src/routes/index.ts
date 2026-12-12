@@ -7,7 +7,7 @@ import { Router } from 'express';
 import queueRoutes from './queueRoutes';
 import carbonRoutes from './carbonRoutes';
 import geminiRoutes from './geminiRoutes';
-import optigreenRoutes from './optigreenRoutes';
+import greenopsRoutes from './greenopsRoutes';
 import systemRoutes from './systemRoutes';
 
 const apiRouter = Router();
@@ -15,7 +15,7 @@ const apiRouter = Router();
 apiRouter.use(queueRoutes);
 apiRouter.use(carbonRoutes);
 apiRouter.use(geminiRoutes);
-apiRouter.use(optigreenRoutes);
+apiRouter.use(greenopsRoutes);
 apiRouter.use(systemRoutes);
 
 export default apiRouter;

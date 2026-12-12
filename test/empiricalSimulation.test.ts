@@ -13,14 +13,14 @@ export interface SimulationSummary {
   deferredCount: number;
   egressVetoCount: number;
   baselineEmissionsKg: number;
-  optigreenEmissionsKg: number;
+  greenopsEmissionsKg: number;
   carbonAbatedKg: number;
   empiricalReductionPct: number;
 }
 
 export function runEmpirical1000JobSimulation(numJobs = 1000, seed = 42): SimulationSummary {
   let baselineEmissionsTotalG = 0;
-  let optigreenEmissionsTotalG = 0;
+  let greenopsEmissionsTotalG = 0;
   let p1Count = 0;
   let p2Count = 0;
   let p3Count = 0;
@@ -71,7 +71,7 @@ export function runEmpirical1000JobSimulation(numJobs = 1000, seed = 42): Simula
     const baselineG = energyKwh * originIntensity;
     baselineEmissionsTotalG += baselineG;
 
-    // OptiGreen Carbon-Aware Scheduling:
+    // GreenOps Carbon-Aware Scheduling:
     const now = 1722496500000;
     const decision = decideDeployment({
       carbonIntensity: originIntensity,
@@ -91,7 +91,7 @@ export function runEmpirical1000JobSimulation(numJobs = 1000, seed = 42): Simula
       cleanGridCount++;
       executedIntensity = originIntensity;
     } else {
-      // High carbon grid: OptiGreen evaluates Pareto cross-region WAN egress vs. carbon offset
+      // High carbon grid: GreenOps evaluates Pareto cross-region WAN egress vs. carbon offset
       const targetCandidateRegion = 'eu-north-1'; // Stockholm renewable grid (25 gCO2eq/kWh)
       const targetIntensity = 25;
 
@@ -120,13 +120,13 @@ export function runEmpirical1000JobSimulation(numJobs = 1000, seed = 42): Simula
       }
     }
 
-    const optigreenG = energyKwh * executedIntensity;
-    optigreenEmissionsTotalG += optigreenG;
+    const greenopsG = energyKwh * executedIntensity;
+    greenopsEmissionsTotalG += greenopsG;
   }
 
   const baselineEmissionsKg = Number((baselineEmissionsTotalG / 1000).toFixed(2));
-  const optigreenEmissionsKg = Number((optigreenEmissionsTotalG / 1000).toFixed(2));
-  const carbonAbatedKg = Number((baselineEmissionsKg - optigreenEmissionsKg).toFixed(2));
+  const greenopsEmissionsKg = Number((greenopsEmissionsTotalG / 1000).toFixed(2));
+  const carbonAbatedKg = Number((baselineEmissionsKg - greenopsEmissionsKg).toFixed(2));
   const empiricalReductionPct = Number(((carbonAbatedKg / baselineEmissionsKg) * 100).toFixed(1));
 
   return {
@@ -140,13 +140,13 @@ export function runEmpirical1000JobSimulation(numJobs = 1000, seed = 42): Simula
     deferredCount,
     egressVetoCount,
     baselineEmissionsKg,
-    optigreenEmissionsKg,
+    greenopsEmissionsKg,
     carbonAbatedKg,
     empiricalReductionPct
   };
 }
 
-describe('OptiGreen 1,000-Job Empirical Simulation Verification', () => {
+describe('GreenOps 1,000-Job Empirical Simulation Verification', () => {
   it('runs deterministic 1,000-job workload simulation across realistic enterprise SLA mix', () => {
     const results = runEmpirical1000JobSimulation(1000, 42);
 
@@ -165,7 +165,7 @@ describe('OptiGreen 1,000-Job Empirical Simulation Verification', () => {
     console.log(`Time-Deferred in SQS:        ${results.deferredCount}`);
     console.log('------------------------------------------------------');
     console.log(`Unoptimized Baseline:        ${results.baselineEmissionsKg} kg CO2e`);
-    console.log(`OptiGreen Scheduled:         ${results.optigreenEmissionsKg} kg CO2e`);
+    console.log(`GreenOps Scheduled:         ${results.greenopsEmissionsKg} kg CO2e`);
     console.log(`Measured Carbon Abatement:   ${results.carbonAbatedKg} kg CO2e`);
     console.log(`Empirical Reduction:         ${results.empiricalReductionPct}%`);
     console.log('======================================================\n');

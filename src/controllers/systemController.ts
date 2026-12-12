@@ -1,5 +1,5 @@
 /**
- * OptiGreen System Telemetry, Integrations & Interceptor Controller
+ * GreenOps System Telemetry, Integrations & Interceptor Controller
  * Provides health telemetry, external integrations status, SHA-256 audit ledger,
  * and deployment interceptor error simulation.
  */
@@ -137,7 +137,7 @@ export function getRunnerExecutionById(req: Request, res: Response): void {
 export async function executeDemoRun(req: Request, res: Response): Promise<void> {
   const {
     workloadId = `wl-${Date.now().toString(36)}`,
-    repo = 'optigreen/ci-demo',
+    repo = 'greenops/ci-demo',
     branch = 'main',
     commitSha = '8f3a1b2c4d5e',
     targetRegion = 'eu-north-1',

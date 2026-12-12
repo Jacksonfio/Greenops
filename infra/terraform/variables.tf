@@ -1,5 +1,5 @@
 variable "aws_region" {
-  description = "AWS region for OptiGreen infrastructure"
+  description = "AWS region for GreenOps infrastructure"
   type        = string
   default     = "us-east-1"
 }

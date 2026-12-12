@@ -37,7 +37,7 @@ export const GeminiCopilotView: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: `👋 **Welcome to the OptiGreen Gemini Intelligence Copilot!**\n\nI am powered by **Google Gemini 2.5 Flash** to optimize cloud CI/CD pipelines, synthesize peer-reviewed sustainability research, and generate production infrastructure code.\n\nHow can I assist your engineering workflow today?`,
+      content: `👋 **Welcome to the GreenOps Gemini Intelligence Copilot!**\n\nI am powered by **Google Gemini 2.5 Flash** to optimize cloud CI/CD pipelines, synthesize peer-reviewed sustainability research, and generate production infrastructure code.\n\nHow can I assist your engineering workflow today?`,
       category: 'advisory'
     }
   ]);
@@ -55,18 +55,18 @@ export const GeminiCopilotView: React.FC = () => {
     },
     {
       mode: 'paper',
-      label: '📜 Synthesize OptiGreen Semantic Contract',
-      prompt: 'Summarize the OptiGreen semantic contract specification. How does it standardize CI/CD multi-objective optimization across 9 record types?'
+      label: '📜 Synthesize GreenOps Semantic Contract',
+      prompt: 'Summarize the GreenOps semantic contract specification. How does it standardize CI/CD multi-objective optimization across 9 record types?'
     },
     {
       mode: 'paper',
       label: '🔍 Explain NO_FEASIBLE_SOLUTION Handling',
-      prompt: 'Explain how the OptiGreen contract treats NO_FEASIBLE_SOLUTION as a first-class recorded result with failure attribution.'
+      prompt: 'Explain how the GreenOps contract treats NO_FEASIBLE_SOLUTION as a first-class recorded result with failure attribution.'
     },
     {
       mode: 'code',
       label: '🛠️ Generate Carbon-Aware GitHub Actions Workflow',
-      prompt: 'Generate an enterprise GitHub Actions workflow YAML that queries the OptiGreen API gate before building and deploying a Docker container.'
+      prompt: 'Generate an enterprise GitHub Actions workflow YAML that queries the GreenOps API gate before building and deploying a Docker container.'
     },
     {
       mode: 'code',
@@ -116,8 +116,8 @@ export const GeminiCopilotView: React.FC = () => {
       let snippet: string | undefined;
 
       if (activeMode === 'paper' || text.toLowerCase().includes('paper') || text.toLowerCase().includes('contract') || text.toLowerCase().includes('semantic')) {
-        fallbackContent = `### 📜 OptiGreen Semantic Contract Synthesis
-**Specification:** *OptiGreen: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization*  
+        fallbackContent = `### 📜 GreenOps Semantic Contract Synthesis
+**Specification:** *GreenOps: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization*  
 **Scope:** Universal Interoperability Standard for Sustainable Cloud Workloads
 
 **Core Technical Breakthroughs:**
@@ -126,8 +126,8 @@ export const GeminiCopilotView: React.FC = () => {
 3. **3 Conformance Levels (L1 Measurement, L2 Decision, L3 Controlled Automation):** Validated across 20 rigorous conformance tests (T01–T20) with cross-language agreement between independent validators.`;
       } else if (activeMode === 'code' || text.toLowerCase().includes('yaml') || text.toLowerCase().includes('workflow')) {
         fallbackContent = `### 🛠️ Generated Carbon-Aware CI/CD Pipeline
-Here is your production-ready GitHub Actions workflow incorporating the OptiGreen pre-deployment gate:`;
-        snippet = `name: OptiGreen Carbon-Aware CI/CD Gate
+Here is your production-ready GitHub Actions workflow incorporating the GreenOps pre-deployment gate:`;
+        snippet = `name: GreenOps Carbon-Aware CI/CD Gate
 on: [push, pull_request]
 
 jobs:
@@ -136,10 +136,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Intercept & Query OptiGreen Carbon Scheduler
+      - name: Intercept & Query GreenOps Carbon Scheduler
         id: gate
         run: |
-          RESPONSE=$(curl -s -X POST https://optigreen-prod-k2f3p6w7qa-uc.a.run.app/api/queue/enqueue \\
+          RESPONSE=$(curl -s -X POST https://greenops-prod-k2f3p6w7qa-uc.a.run.app/api/queue/enqueue \\
             -H "Content-Type: application/json" \\
             -d '{
               "repo": "\${{ github.repository }}",
@@ -200,10 +200,10 @@ jobs:
             </div>
             <h2 className="font-headline text-2xl font-bold text-white flex items-center gap-2">
               <Sparkles className="w-6 h-6 text-[#00FF41] fill-current" />
-              <span>OptiGreen Gemini Intelligence Copilot</span>
+              <span>GreenOps Gemini Intelligence Copilot</span>
             </h2>
             <p className="font-body text-xs text-[#A1A1AA] max-w-2xl mt-1">
-              Personalized DevOps natural language advisory, deep semantic specification synthesis of the OptiGreen contract, and autonomous carbon-aware code generation.
+              Personalized DevOps natural language advisory, deep semantic specification synthesis of the GreenOps contract, and autonomous carbon-aware code generation.
             </p>
           </div>
 
@@ -354,7 +354,7 @@ jobs:
             activeMode === 'advisor'
               ? 'Ask Gemini for personalized DevOps carbon routing advice...'
               : activeMode === 'paper'
-              ? 'Ask questions about the OptiGreen semantic contract specification...'
+              ? 'Ask questions about the GreenOps semantic contract specification...'
               : 'Prompt Gemini to generate CI/CD workflows, Terraform IaC, or scripts...'
           }
           className="flex-grow bg-[#141414] border border-[#2A2A2A] focus:border-[#00FF41] rounded-xl px-4 py-3 text-xs text-white placeholder-[#71717A] focus:outline-hidden transition-all font-body"

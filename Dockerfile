@@ -1,5 +1,5 @@
 # ==============================================================================
-# Google Cloud Run Multi-Stage Dockerfile for OptiGreen
+# Google Cloud Run Multi-Stage Dockerfile for GreenOps
 # Optimized for Google Cloud Console, Cloud Build, and Artifact Registry
 # ==============================================================================
 
@@ -28,14 +28,14 @@ ENV NODE_ENV=production
 ENV PORT=8080
 
 # Create unprivileged application user
-RUN addgroup -g 1001 -S nodejs && adduser -S optigreen -u 1001
+RUN addgroup -g 1001 -S nodejs && adduser -S greenops -u 1001
 
 # Copy bundled server, built frontend assets, and production dependencies
 COPY --from=builder /app/package*.json ./
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/node_modules ./node_modules
 
-USER optigreen
+USER greenops
 
 EXPOSE 8080
 

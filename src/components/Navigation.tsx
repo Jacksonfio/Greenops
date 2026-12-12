@@ -66,7 +66,7 @@ export const SideNavBar: React.FC<NavigationProps> = ({
           <Leaf className="w-6 h-6" />
         </div>
         <div>
-          <h1 className="font-headline text-xl font-bold text-[#00FF41] tracking-tight leading-none">OptiGreen</h1>
+          <h1 className="font-headline text-xl font-bold text-[#00FF41] tracking-tight leading-none">GreenOps</h1>
           <p className="font-code text-xs text-[#A1A1AA] mt-1">Sustainable CI/CD Platform</p>
         </div>
       </div>
@@ -158,7 +158,7 @@ export const TopNavBar: React.FC<NavigationProps> = ({
     <header className="flex justify-between items-center h-16 px-6 w-full sticky top-0 z-40 bg-[#0A0A0A]/90 backdrop-blur-md border-b border-[#2A2A2A] shadow-xs text-[#E0E0E0]">
       <div className="flex items-center gap-4">
         <span className="font-headline text-lg font-bold text-white hidden sm:block">
-          OptiGreen Platform
+          GreenOps Platform
         </span>
 
         {/* Live Grid API Status Badge */}

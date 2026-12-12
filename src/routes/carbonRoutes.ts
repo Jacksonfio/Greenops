@@ -1,5 +1,5 @@
 /**
- * OptiGreen Regional Carbon Telemetry Routes
+ * GreenOps Regional Carbon Telemetry Routes
  */
 
 import { Router } from 'express';

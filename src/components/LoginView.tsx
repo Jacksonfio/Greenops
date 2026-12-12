@@ -42,7 +42,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
               <Leaf className="w-6 h-6 fill-current" />
             </div>
             <h1 className="font-headline text-3xl font-bold text-white tracking-tight">
-              OptiGreen
+              GreenOps
             </h1>
           </div>
           <p className="font-body text-sm text-[#A1A1AA] text-center">
@@ -178,7 +178,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
 
           <div className="mt-6 text-center">
             <p className="font-body text-xs text-[#A1A1AA]">
-              New to OptiGreen?{' '}
+              New to GreenOps?{' '}
               <a href="#" className="text-[#00FF41] font-bold hover:underline">
                 Create an organization
               </a>

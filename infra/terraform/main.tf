@@ -29,16 +29,16 @@ resource "aws_sqs_queue" "carbon_pipeline_queue" {
   })
 
   tags = {
-    Project     = "OptiGreen"
+    Project     = "GreenOps"
     Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }
 
-# IAM Policy for OptiGreen SQS dispatch and receipt
-resource "aws_iam_policy" "optigreen_sqs_policy" {
-  name        = "OptiGreenSQSPolicy"
-  description = "Allows OptiGreen orchestrator to send and receive pipeline queue messages"
+# IAM Policy for GreenOps SQS dispatch and receipt
+resource "aws_iam_policy" "greenops_sqs_policy" {
+  name        = "GreenOpsSQSPolicy"
+  description = "Allows GreenOps orchestrator to send and receive pipeline queue messages"
 
   policy = jsonencode({
     Version = "2012-10-17"
@@ -62,8 +62,8 @@ resource "aws_iam_policy" "optigreen_sqs_policy" {
 
 # CloudWatch EventBridge rule triggering 5-minute carbon re-evaluation
 resource "aws_cloudwatch_event_rule" "carbon_grid_evaluator_cron" {
-  name                = "optigreen-grid-evaluator-5min"
-  description         = "Triggers OptiGreen scheduler to re-evaluate held workloads against updated grid carbon metrics"
+  name                = "greenops-grid-evaluator-5min"
+  description         = "Triggers GreenOps scheduler to re-evaluate held workloads against updated grid carbon metrics"
   schedule_expression = "rate(5 minutes)"
 }
 
@@ -101,17 +101,17 @@ resource "aws_vpc_endpoint" "sqs_vpc_endpoint" {
   security_group_ids  = var.security_group_ids
 
   tags = {
-    Name    = "optigreen-sqs-vpc-endpoint"
-    Project = "OptiGreen"
+    Name    = "greenops-sqs-vpc-endpoint"
+    Project = "GreenOps"
   }
 }
 
 output "sqs_queue_url" {
-  description = "URL of the primary OptiGreen SQS queue"
+  description = "URL of the primary GreenOps SQS queue"
   value       = aws_sqs_queue.carbon_pipeline_queue.url
 }
 
 output "sqs_queue_arn" {
-  description = "ARN of the primary OptiGreen SQS queue"
+  description = "ARN of the primary GreenOps SQS queue"
   value       = aws_sqs_queue.carbon_pipeline_queue.arn
 }

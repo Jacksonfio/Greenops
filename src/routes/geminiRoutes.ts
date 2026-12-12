@@ -1,5 +1,5 @@
 /**
- * OptiGreen Gemini 2.5 Flash AI Copilot & Optimization Routes
+ * GreenOps Gemini 2.5 Flash AI Copilot & Optimization Routes
  */
 
 import { Router } from 'express';

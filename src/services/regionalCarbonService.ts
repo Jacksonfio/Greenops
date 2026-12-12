@@ -1,5 +1,5 @@
 /**
- * OptiGreen Regional Carbon Telemetry Service
+ * GreenOps Regional Carbon Telemetry Service
  * Queries live grid carbon intensities from Electricity Maps API with
  * calibrated deterministic solar/wind diurnal variation fallbacks for all 17 AWS regions.
  */

@@ -90,7 +90,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ settings, onSaveSett
           <div className="p-4 rounded-xl bg-[#0F141C] border border-blue-500/20 space-y-3 font-code text-xs">
             <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-1 border-b border-blue-500/10 pb-2">
               <span className="text-[#A1A1AA]">Google Cloud Project ID:</span>
-              <span className="font-bold text-blue-400">optigreen-prod (us-central1)</span>
+              <span className="font-bold text-blue-400">greenops-prod (us-central1)</span>
             </div>
             <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-1 border-b border-blue-500/10 pb-2">
               <span className="text-[#A1A1AA]">Serverless Container Service:</span>
@@ -98,7 +98,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ settings, onSaveSett
             </div>
             <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-1 border-b border-blue-500/10 pb-2">
               <span className="text-[#A1A1AA]">Event Stream Bus:</span>
-              <span className="text-white">Google Cloud Pub/Sub (Topic: optigreen-pipeline-events)</span>
+              <span className="text-white">Google Cloud Pub/Sub (Topic: greenops-pipeline-events)</span>
             </div>
             <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-1 border-b border-blue-500/10 pb-2">
               <span className="text-[#A1A1AA]">Container Base Layer Registry:</span>

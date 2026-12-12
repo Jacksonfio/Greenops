@@ -1,5 +1,5 @@
 /**
- * OptiGreen Carbon Telemetry Controller
+ * GreenOps Carbon Telemetry Controller
  * Handles regional grid carbon intensity queries and multi-region telemetries.
  */
 

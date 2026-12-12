@@ -1,5 +1,5 @@
 /**
- * OptiGreen Queue & Dispatch Routes
+ * GreenOps Queue & Dispatch Routes
  */
 
 import { Router } from 'express';

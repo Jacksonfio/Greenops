@@ -1,5 +1,5 @@
 /**
- * OptiGreen System, Infrastructure Telemetry & Interceptor Routes
+ * GreenOps System, Infrastructure Telemetry & Interceptor Routes
  */
 
 import { Router } from 'express';

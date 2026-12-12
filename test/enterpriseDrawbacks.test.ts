@@ -146,7 +146,7 @@ describe('Enterprise Drawbacks Solution Suite', () => {
       threshold: 200,
       holdEstimatedMinutes: 25,
       carbonAvoidedKg: 1.4,
-      overrideUrl: 'https://optigreen-368696905831.asia-south1.run.app/api/queue/sqs-msg-12345/override'
+      overrideUrl: 'https://greenops-368696905831.asia-south1.run.app/api/queue/sqs-msg-12345/override'
     };
 
     it('generates transparent GitHub PR markdown comment with 1-click override link', () => {

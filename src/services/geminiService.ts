@@ -1,5 +1,5 @@
 /**
- * OptiGreen Gemini AI Integration & Autonomous Tool-Calling Service
+ * GreenOps Gemini AI Integration & Autonomous Tool-Calling Service
  * 
  * Powered by the official @google/genai SDK (gemini-2.5-flash).
  * Implements strict JSON schema enforcement and a real multi-turn tool-calling loop
@@ -335,7 +335,7 @@ export async function proposeCandidateRerouting(context: EnqueueWorkloadContext)
   if (apiKey && apiKey !== 'MY_GEMINI_API_KEY') {
     try {
       const ai = new GoogleGenAI({ apiKey });
-      const systemInstruction = `You are the OptiGreen Critical-Path CI/CD AI Dispatcher.
+      const systemInstruction = `You are the GreenOps Critical-Path CI/CD AI Dispatcher.
 A new deployment has been requested for repository "${context.repo}", but the origin region (${context.originRegion}) has high carbon intensity (${context.carbonIntensity} gCO2eq/kWh), which exceeds the system threshold (${context.threshold} gCO2eq/kWh).
 
 You must use your autonomous tools to evaluate candidate green regions:
@@ -656,9 +656,9 @@ export async function runCopilotMultiTurn(prompt: string, mode: string = 'adviso
   if (apiKey && apiKey !== 'MY_GEMINI_API_KEY') {
     try {
       const ai = new GoogleGenAI({ apiKey });
-      const systemInstruction = `You are the OptiGreen Gemini Copilot.
-You represent the OptiGreen CI/CD scheduler and the formal semantic contract specification:
-"OptiGreen: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization".
+      const systemInstruction = `You are the GreenOps Gemini Copilot.
+You represent the GreenOps CI/CD scheduler and the formal semantic contract specification:
+"GreenOps: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization".
 
 You have access to real tools:
 - inspectRegionalGridTelemetry: Looks up live carbon intensity and status for regions.
@@ -786,8 +786,8 @@ Respond with clear markdown, cite exact numbers from tool execution, and provide
 
   if (mode === 'paper' || lowerPrompt.includes('paper') || lowerPrompt.includes('contract') || lowerPrompt.includes('semantic')) {
     return {
-      reply: `### 📜 OptiGreen Semantic Contract Synthesis
-**Specification:** *OptiGreen: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization*  
+      reply: `### 📜 GreenOps Semantic Contract Synthesis
+**Specification:** *GreenOps: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization*  
 **Scope:** Universal Semantic Standardization for Sustainable Cloud Workloads.
 
 **Key Architectural Breakthroughs:**
@@ -807,7 +807,7 @@ Respond with clear markdown, cite exact numbers from tool execution, and provide
       return {
         reply: `### ☁️ Terraform Infrastructure as Code for Multi-Region ECR Replication
 Eliminates cross-region WAN pull latency by replicating container base layers in the background:`,
-        codeSnippet: `resource "aws_ecr_replication_configuration" "optigreen_crr" {
+        codeSnippet: `resource "aws_ecr_replication_configuration" "greenops_crr" {
   replication_configuration {
     rule {
       destination {
@@ -828,8 +828,8 @@ Eliminates cross-region WAN pull latency by replicating container base layers in
 
     return {
       reply: `### 🛠️ Carbon-Aware GitHub Actions Workflow Pipeline
-Intercepts commits, evaluates OptiGreen regional green compute scores, and routes execution:`,
-      codeSnippet: `name: OptiGreen Carbon-Aware CI/CD Gate
+Intercepts commits, evaluates GreenOps regional green compute scores, and routes execution:`,
+      codeSnippet: `name: GreenOps Carbon-Aware CI/CD Gate
 on: [push, pull_request]
 
 jobs:
@@ -838,10 +838,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Query OptiGreen Carbon Scheduler Gate
+      - name: Query GreenOps Carbon Scheduler Gate
         id: gate
         run: |
-          RES=$(curl -s -X POST https://optigreen-prod-7182937492-uc.a.run.app/api/queue/enqueue \\
+          RES=$(curl -s -X POST https://greenops-prod-7182937492-uc.a.run.app/api/queue/enqueue \\
             -H "Content-Type: application/json" \\
             -d '{
               "repo": "\${{ github.repository }}",

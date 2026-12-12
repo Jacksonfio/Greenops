@@ -1,5 +1,5 @@
 /**
- * OptiGreen Developer Ergonomics: GitHub PR & Slack Notification Bot Service
+ * GreenOps Developer Ergonomics: GitHub PR & Slack Notification Bot Service
  * 
  * Generates transparent, actionable PR comments and Slack cards when a build is held
  * with a 1-click self-serve developer override URL to eliminate friction.
@@ -20,7 +20,7 @@ export interface WorkloadNotificationContext {
 }
 
 export function generateGitHubPrMarkdownComment(ctx: WorkloadNotificationContext): string {
-  return `### 🌿 OptiGreen Carbon-Aware CI/CD Gate
+  return `### 🌿 GreenOps Carbon-Aware CI/CD Gate
 > **Build Hold Notice:** Workload for commit \`${ctx.commitSha.substring(0, 7)}\` on \`${ctx.branch}\` is currently held for a cleaner grid window.
 
 | Metric | Status |
@@ -40,7 +40,7 @@ export function generateSlackBlockKitMessage(ctx: WorkloadNotificationContext): 
     blocks: [
       {
         type: 'header',
-        text: { type: 'plain_text', text: '🌿 OptiGreen Pipeline Gate: Build Held', emoji: true }
+        text: { type: 'plain_text', text: '🌿 GreenOps Pipeline Gate: Build Held', emoji: true }
       },
       {
         type: 'section',

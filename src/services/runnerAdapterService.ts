@@ -1,8 +1,8 @@
 /**
- * OptiGreen CI/CD Workload Runner Adapter & Execution Protocol
+ * GreenOps CI/CD Workload Runner Adapter & Execution Protocol
  * 
  * Formal separation of Concerns:
- * - Scheduler (OptiGreen Core): Decides WHERE and WHEN to dispatch based on carbon intensity.
+ * - Scheduler (GreenOps Core): Decides WHERE and WHEN to dispatch based on carbon intensity.
  * - Dispatcher: Enqueues workload dispatch messages via SQS / HTTP webhooks.
  * - Runner Adapter: Receives execution acknowledgement and tracks true job lifecycle:
  *   RECEIVED -> VALIDATED -> ANALYZED -> SCHEDULED -> DISPATCHED -> ACCEPTED_BY_RUNNER -> RUNNING -> COMPLETED / FAILED

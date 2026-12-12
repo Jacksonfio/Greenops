@@ -1,7 +1,7 @@
-name: OptiGreen Carbon-Aware Deployment Pipeline
+name: GreenOps Carbon-Aware Deployment Pipeline
 
-# This workflow demonstrates real Git & CI/CD pipeline integration with OptiGreen.
-# Before executing a compute-heavy deployment job, it queries the OptiGreen
+# This workflow demonstrates real Git & CI/CD pipeline integration with GreenOps.
+# Before executing a compute-heavy deployment job, it queries the GreenOps
 # scheduler to evaluate live regional grid intensity and determine whether to
 # PROCEED, ROUTE to an alternative green region, or HOLD in SQS.
 
@@ -22,7 +22,7 @@ on:
 
 jobs:
   carbon-gate:
-    name: OptiGreen Deployment Gate & Interceptor
+    name: GreenOps Deployment Gate & Interceptor
     runs-on: ubuntu-latest
     outputs:
       decision: ${{ steps.evaluate.outputs.decision }}
@@ -47,9 +47,9 @@ jobs:
           EOF
           )
           
-          # If OPTIGREEN_API_URL is set in secrets, query that URL; else query live Cloud Run production instance
-          ENDPOINT="${{ secrets.OPTIGREEN_API_URL || 'https://optigreen-368696905831.asia-south1.run.app' }}"
-          echo "Connecting to OptiGreen gate at: $ENDPOINT"
+          # If GREENOPS_API_URL is set in secrets, query that URL; else query live Cloud Run production instance
+          ENDPOINT="${{ secrets.GREENOPS_API_URL || 'https://greenops-368696905831.asia-south1.run.app' }}"
+          echo "Connecting to GreenOps gate at: $ENDPOINT"
           RESPONSE=$(curl -s -X POST "$ENDPOINT/api/queue/enqueue" \
             -H "Content-Type: application/json" \
             -d "$PAYLOAD")

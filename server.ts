@@ -1,5 +1,5 @@
 /**
- * OptiGreen AI-Powered Carbon-Aware CI/CD Orchestration Server
+ * GreenOps AI-Powered Carbon-Aware CI/CD Orchestration Server
  * 
  * Clean, modular server architecture:
  * - Controllers: src/controllers/
@@ -35,7 +35,7 @@ app.use((req, res, next) => {
 app.get(['/health', '/healthz', '/ping', '/status'], (_req, res) => {
   res.json({
     status: 'ok',
-    service: 'OptiGreen CI/CD Carbon Scheduler',
+    service: 'GreenOps CI/CD Carbon Scheduler',
     version: '1.0.0',
     deployment: 'Google Cloud Run (asia-south1)',
     timestamp: new Date().toISOString()
@@ -68,7 +68,7 @@ async function startServer() {
   }
 
   return app.listen(PORT, '0.0.0.0', () => {
-    console.log(`OptiGreen Server running on http://0.0.0.0:${PORT}`);
+    console.log(`GreenOps Server running on http://0.0.0.0:${PORT}`);
   });
 }
 

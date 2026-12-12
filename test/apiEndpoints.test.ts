@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import { app } from '../server';
 
-describe('OptiGreen REST API Endpoints', () => {
+describe('GreenOps REST API Endpoints', () => {
   it('GET /api/health returns status ok with timestamp', async () => {
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);
@@ -113,15 +113,15 @@ describe('OptiGreen REST API Endpoints', () => {
     expect(typeof res.body.aiOptimization.recommendation).toBe('string');
   }, 60000);
 
-  it('GET /api/optigreen/conformance returns specification metadata and test counts', async () => {
-    const res = await request(app).get('/api/optigreen/conformance');
+  it('GET /api/greenops/conformance returns specification metadata and test counts', async () => {
+    const res = await request(app).get('/api/greenops/conformance');
     expect(res.status).toBe(200);
     expect(res.body.contractVersion).toBe('1.0.0');
-    expect(res.body.specification.title).toContain('OptiGreen: A Proposed Interoperable Semantic Contract');
+    expect(res.body.specification.title).toContain('GreenOps: A Proposed Interoperable Semantic Contract');
     expect(res.body.conformanceTests.passed).toBe(20);
   });
 
-  it('POST /api/optigreen/solve returns semantic decision, action, and cryptographic audit records', async () => {
+  it('POST /api/greenops/solve returns semantic decision, action, and cryptographic audit records', async () => {
     const payload = {
       workload: {
         version: '1.0.0',
@@ -165,7 +165,7 @@ describe('OptiGreen REST API Endpoints', () => {
       }
     };
 
-    const res = await request(app).post('/api/optigreen/solve').send(payload);
+    const res = await request(app).post('/api/greenops/solve').send(payload);
     expect(res.status).toBe(200);
     expect(res.body.decision.decision).toBe('FEASIBLE');
     expect(res.body.decision.candidate_id).toBe('cand-1');
@@ -184,12 +184,12 @@ describe('OptiGreen REST API Endpoints', () => {
     expect(res.body.error).toContain('Invalid or unsupported AWS region');
   });
 
-  it('POST /api/queue/:id/override enforces fail-closed auth when OPTIGREEN_ADMIN_KEY is set and DEMO_MODE is not true', async () => {
-    const originalKey = process.env.OPTIGREEN_ADMIN_KEY;
+  it('POST /api/queue/:id/override enforces fail-closed auth when GREENOPS_ADMIN_KEY is set and DEMO_MODE is not true', async () => {
+    const originalKey = process.env.GREENOPS_ADMIN_KEY;
     const originalDemo = process.env.DEMO_MODE;
 
     try {
-      process.env.OPTIGREEN_ADMIN_KEY = 'test-admin-secret-key';
+      process.env.GREENOPS_ADMIN_KEY = 'test-admin-secret-key';
       delete process.env.DEMO_MODE; // unset demo mode (defaults to fail-closed)
 
       // 1. Missing token -> 401
@@ -218,7 +218,7 @@ describe('OptiGreen REST API Endpoints', () => {
       expect(resDemo.status).not.toBe(401);
       expect(resDemo.status).not.toBe(403);
     } finally {
-      process.env.OPTIGREEN_ADMIN_KEY = originalKey;
+      process.env.GREENOPS_ADMIN_KEY = originalKey;
       process.env.DEMO_MODE = originalDemo;
     }
   });
@@ -234,9 +234,9 @@ describe('OptiGreen REST API Endpoints', () => {
     // Mode 2: Semantic contract supercomputer synthesis
     const resPaper = await request(app)
       .post('/api/gemini/copilot')
-      .send({ prompt: 'Summarize the OptiGreen semantic contract', mode: 'paper' });
+      .send({ prompt: 'Summarize the GreenOps semantic contract', mode: 'paper' });
     expect(resPaper.status).toBe(200);
-    expect(resPaper.body.reply).toContain('OptiGreen');
+    expect(resPaper.body.reply).toContain('GreenOps');
     expect(resPaper.body.reply.length).toBeGreaterThan(50);
 
     // Mode 3: Creative code generation
@@ -244,7 +244,7 @@ describe('OptiGreen REST API Endpoints', () => {
       .post('/api/gemini/copilot')
       .send({ prompt: 'Generate carbon-aware github actions workflow yaml', mode: 'code' });
     expect(resCode.status).toBe(200);
-    expect(resCode.body.codeSnippet).toContain('OptiGreen');
+    expect(resCode.body.codeSnippet).toContain('GreenOps');
   }, 30000);
 
   it('GET /api/gemini/status returns transparent runtime status and declared tools', async () => {

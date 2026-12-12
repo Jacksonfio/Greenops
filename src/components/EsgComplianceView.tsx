@@ -85,7 +85,7 @@ export const EsgComplianceView: React.FC = () => {
     const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(auditChain, null, 2));
     const downloadAnchor = document.createElement('a');
     downloadAnchor.setAttribute('href', dataStr);
-    downloadAnchor.setAttribute('download', `CSRD_EU_Scope3_OptiGreen_Audit_${Date.now()}.json`);
+    downloadAnchor.setAttribute('download', `CSRD_EU_Scope3_GreenOps_Audit_${Date.now()}.json`);
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
@@ -117,7 +117,7 @@ export const EsgComplianceView: React.FC = () => {
               </h2>
             <p className="font-body text-sm text-[#A1A1AA] max-w-3xl mt-2 leading-relaxed">
               2026 EU Corporate Sustainability Reporting Directive (CSRD) & SEC mandate verifiable Scope 2/3 cloud emissions accounting. 
-              OptiGreen creates a <b className="text-white">SHA-256 hash-chained immutable audit ledger</b> for every CI/CD deployment decision, guaranteeing regulatory compliance and audit defense.
+              GreenOps creates a <b className="text-white">SHA-256 hash-chained immutable audit ledger</b> for every CI/CD deployment decision, guaranteeing regulatory compliance and audit defense.
             </p>
           </div>
 

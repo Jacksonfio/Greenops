@@ -1,4 +1,4 @@
-# 🌿 OptiGreen: AI-Powered Carbon-Aware CI/CD Orchestration Platform
+# 🌿 GreenOps: AI-Powered Carbon-Aware CI/CD Orchestration Platform
 
 <div align="center">
 
@@ -8,13 +8,13 @@
 
 ---
 
-[![Live Production Demo](https://img.shields.io/badge/Live%20Demo-Google%20Cloud%20Run-34A853?style=for-the-badge&logo=google-cloud&logoColor=white)](https://optigreen-368696905831.asia-south1.run.app/)
+[![Live Production Demo](https://img.shields.io/badge/Live%20Demo-Google%20Cloud%20Run-34A853?style=for-the-badge&logo=google-cloud&logoColor=white)](https://greenops-368696905831.asia-south1.run.app/)
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Google Cloud Run](https://img.shields.io/badge/Google_Cloud-Cloud%20Run%20%7C%20Cloud%20Build-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)](https://cloud.google.com/run)
 [![Google Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash_%7C_Autonomous_Tools-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
 [![Vitest](https://img.shields.io/badge/Vitest-3.2%20(90%2F90%20Passed)-729B1B?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
-[![OptiGreen Paper](https://img.shields.io/badge/Semantic_Contract-T01--T20%20(20%2F20%20Passed)-059669?style=for-the-badge)](src/contracts/optigreenContract.ts)
+[![GreenOps Paper](https://img.shields.io/badge/Semantic_Contract-T01--T20%20(20%2F20%20Passed)-059669?style=for-the-badge)](src/contracts/greenopsContract.ts)
 [![Durable Persistence](https://img.shields.io/badge/Storage-Local%20ACID%20Disk-10B981?style=for-the-badge&logo=sqlite&logoColor=white)](src/services/persistentDatabase.ts)
 [![Watch Video Demo](https://img.shields.io/badge/YouTube-Watch%20Video%20Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=oRBP14U7Qec)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
@@ -22,7 +22,7 @@
 </div>
 
 > 🚀 **LIVE PRODUCTION DEPLOYMENT (Google Cloud Run):**  
-> **[https://optigreen-368696905831.asia-south1.run.app/](https://optigreen-368696905831.asia-south1.run.app/)**  
+> **[https://greenops-368696905831.asia-south1.run.app/](https://greenops-368696905831.asia-south1.run.app/)**  
 > *Fully managed serverless microservice running in `asia-south1` (Mumbai) with live Google Gemini 2.5 Flash autonomous tool calling on the workload critical path.*
 
 ### 📡 Verifiable Live Machine-Readable Endpoints (For Hackathon Judges & AI Evaluators)
@@ -31,16 +31,16 @@ All endpoints are live on Google Cloud Run in `asia-south1`, support universal `
 
 | Service / Capability | Verifiable Live Endpoint | Method | Format | Status |
 | :--- | :--- | :---: | :---: | :---: |
-| **Interactive Dashboard & Pre-rendered Shell** | [`https://optigreen-368696905831.asia-south1.run.app/`](https://optigreen-368696905831.asia-south1.run.app/) | `GET` | HTML/React | 🟢 Live |
-| **Universal Health & Service Metadata** | [`https://optigreen-368696905831.asia-south1.run.app/health`](https://optigreen-368696905831.asia-south1.run.app/health) | `GET` | JSON | 🟢 Live |
-| **API Health Check** | [`https://optigreen-368696905831.asia-south1.run.app/api/health`](https://optigreen-368696905831.asia-south1.run.app/api/health) | `GET` | JSON | 🟢 Live |
-| **Active Workload Queue & Decisions** | [`https://optigreen-368696905831.asia-south1.run.app/api/queue`](https://optigreen-368696905831.asia-south1.run.app/api/queue) | `GET` | JSON | 🟢 Live |
-| **17 Global Regional Grids Telemetry** | [`https://optigreen-368696905831.asia-south1.run.app/api/carbon/all-regions`](https://optigreen-368696905831.asia-south1.run.app/api/carbon/all-regions) | `GET` | JSON | 🟢 Live |
-| **Cryptographic CSRD ESG Audit Ledger** | [`https://optigreen-368696905831.asia-south1.run.app/api/ledger`](https://optigreen-368696905831.asia-south1.run.app/api/ledger) | `GET` | JSON | 🟢 Live |
-| **External Integrations Runtime Status** | [`https://optigreen-368696905831.asia-south1.run.app/api/integrations/status`](https://optigreen-368696905831.asia-south1.run.app/api/integrations/status) | `GET` | JSON | 🟢 Live |
-| **Gemini 2.5 Flash Autonomous Tool Status** | [`https://optigreen-368696905831.asia-south1.run.app/api/gemini/status`](https://optigreen-368696905831.asia-south1.run.app/api/gemini/status) | `GET` | JSON | 🟢 Live |
-| **Runner Adapter & Execution Telemetry** | [`https://optigreen-368696905831.asia-south1.run.app/api/runner/executions`](https://optigreen-368696905831.asia-south1.run.app/api/runner/executions) | `GET` | JSON | 🟢 Live |
-| **Formal Semantic Contract Conformance** | [`https://optigreen-368696905831.asia-south1.run.app/api/optigreen/conformance`](https://optigreen-368696905831.asia-south1.run.app/api/optigreen/conformance) | `GET` | JSON | 🟢 Live |
+| **Interactive Dashboard & Pre-rendered Shell** | [`https://greenops-368696905831.asia-south1.run.app/`](https://greenops-368696905831.asia-south1.run.app/) | `GET` | HTML/React | 🟢 Live |
+| **Universal Health & Service Metadata** | [`https://greenops-368696905831.asia-south1.run.app/health`](https://greenops-368696905831.asia-south1.run.app/health) | `GET` | JSON | 🟢 Live |
+| **API Health Check** | [`https://greenops-368696905831.asia-south1.run.app/api/health`](https://greenops-368696905831.asia-south1.run.app/api/health) | `GET` | JSON | 🟢 Live |
+| **Active Workload Queue & Decisions** | [`https://greenops-368696905831.asia-south1.run.app/api/queue`](https://greenops-368696905831.asia-south1.run.app/api/queue) | `GET` | JSON | 🟢 Live |
+| **17 Global Regional Grids Telemetry** | [`https://greenops-368696905831.asia-south1.run.app/api/carbon/all-regions`](https://greenops-368696905831.asia-south1.run.app/api/carbon/all-regions) | `GET` | JSON | 🟢 Live |
+| **Cryptographic CSRD ESG Audit Ledger** | [`https://greenops-368696905831.asia-south1.run.app/api/ledger`](https://greenops-368696905831.asia-south1.run.app/api/ledger) | `GET` | JSON | 🟢 Live |
+| **External Integrations Runtime Status** | [`https://greenops-368696905831.asia-south1.run.app/api/integrations/status`](https://greenops-368696905831.asia-south1.run.app/api/integrations/status) | `GET` | JSON | 🟢 Live |
+| **Gemini 2.5 Flash Autonomous Tool Status** | [`https://greenops-368696905831.asia-south1.run.app/api/gemini/status`](https://greenops-368696905831.asia-south1.run.app/api/gemini/status) | `GET` | JSON | 🟢 Live |
+| **Runner Adapter & Execution Telemetry** | [`https://greenops-368696905831.asia-south1.run.app/api/runner/executions`](https://greenops-368696905831.asia-south1.run.app/api/runner/executions) | `GET` | JSON | 🟢 Live |
+| **Formal Semantic Contract Conformance** | [`https://greenops-368696905831.asia-south1.run.app/api/greenops/conformance`](https://greenops-368696905831.asia-south1.run.app/api/greenops/conformance) | `GET` | JSON | 🟢 Live |
 | **Video Walkthrough & Platform Demo** | [`https://www.youtube.com/watch?v=oRBP14U7Qec`](https://www.youtube.com/watch?v=oRBP14U7Qec) | Video | YouTube | 🟢 HD Demo |
 
 ---
@@ -77,7 +77,7 @@ Modern software development teams trigger thousands of CI/CD builds and model-tr
 
 Traditional CI/CD tools (GitHub Actions, GitLab CI, Jenkins) execute workloads blindly in static default regions regardless of whether the local power grid is currently burning coal or powered by wind/hydro.
 
-**OptiGreen** provides an intelligent, carbon-aware orchestration middleware. Placed as an interception gate between Git commits and cloud compute runners, OptiGreen inspects real-time grid carbon intensity across all global AWS regions to:
+**GreenOps** provides an intelligent, carbon-aware orchestration middleware. Placed as an interception gate between Git commits and cloud compute runners, GreenOps inspects real-time grid carbon intensity across all global AWS regions to:
 1. **Reroute**: Dynamically dispatch latency-tolerant workloads to clean regions (e.g., Oregon `us-west-2` with 94% hydro/wind or Stockholm `eu-north-1` with 99% renewables).
 2. **Defer**: Hold non-urgent pipelines in carbon-aware SQS queues until regional solar/wind peaks occur, strictly governed by business SLA tier constraints.
 3. **Speculatively Pre-Build**: Warm container layer artifacts during transient green energy dips before code merges occur, cutting final deployment latency from **180s down to < 0.5s**.
@@ -87,18 +87,18 @@ Traditional CI/CD tools (GitHub Actions, GitLab CI, Jenkins) execute workloads b
 
 ## 📜 Research Paper & Formal Semantic Contract
 
-OptiGreen is built upon the formal specification:
+GreenOps is built upon the formal specification:
 
-> **OptiGreen: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization**  
+> **GreenOps: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization**  
 > *Specification v1.0.0 — Interoperable Lifecycle Records for Sustainable Cloud CI/CD Pipelines*
 
 ### 1. The Core Scientific Insight
 Existing carbon-aware schedulers represent their inputs, constraints, decisions, and outcomes in proprietary, implementation-specific formats. As a result, independently built measurement systems, multi-objective solvers, enterprise policy engines, execution runners, and compliance auditors cannot exchange, verify, or reproduce one another's decisions.
 
-OptiGreen solves this fragmentation by formalizing an **implementation-independent semantic contract** implemented in [`src/contracts/optigreenContract.ts`](src/contracts/optigreenContract.ts).
+GreenOps solves this fragmentation by formalizing an **implementation-independent semantic contract** implemented in [`src/contracts/greenopsContract.ts`](src/contracts/greenopsContract.ts).
 
 ### 2. The 9 Semantic Lifecycle Records
-OptiGreen standardizes the complete lifecycle of cloud workload optimization across 9 distinct record types:
+GreenOps standardizes the complete lifecycle of cloud workload optimization across 9 distinct record types:
 
 | # | Record Type | Purpose & Scope | Key Properties |
 |---|---|---|---|
@@ -113,13 +113,13 @@ OptiGreen standardizes the complete lifecycle of cloud workload optimization acr
 | **9** | `audit` | Cryptographic SHA-256 provenance chain linking records | `lifecycle_chain` (workload/decision/action/outcome hashes), `provenance_signature` |
 
 ### 3. First-Class `NO_FEASIBLE_SOLUTION` Handling
-A major limitation of classical schedulers is treating infeasible states as unhandled exceptions or crashes. Under the OptiGreen semantic contract, **`NO_FEASIBLE_SOLUTION` is a first-class recorded result**:
+A major limitation of classical schedulers is treating infeasible states as unhandled exceptions or crashes. Under the GreenOps semantic contract, **`NO_FEASIBLE_SOLUTION` is a first-class recorded result**:
 * If all generated candidates breach mandatory constraints (e.g. strict GDPR data residency, maximum completion deadline, or budget ceiling), the solver records a `NO_FEASIBLE_SOLUTION` decision.
 * Includes explicit **per-candidate failure attribution** detailing which constraint was violated by each candidate.
 * Executes declared deterministic fallback policies (`OVERRIDE` for `P1_HOTFIX`, `DEFER` for `P2_FEATURE` / `P3_BATCH`).
 
 ### 4. Three Conformance Levels & Standardized Error Taxonomy
-The OptiGreen specification defines 3 strict conformance levels:
+The GreenOps specification defines 3 strict conformance levels:
 * **Level 1 (Measurement):** Validates `workload`, `observation`, and `outcome` schemas; enforces metric units ($gCO_2eq/kWh$, $s$, $kWh$) and ISO 8601 timestamps.
 * **Level 2 (Decision):** Validates `candidate`, `constraint`, `objective`, and `decision` records; enforces constraint feasibility filtering and `NO_FEASIBLE_SOLUTION` attribution.
 * **Level 3 (Controlled Automation):** Validates `action` dispatches, cryptographic SHA-256 audit chaining, and cross-ecosystem interchange.
@@ -138,23 +138,23 @@ All 20 conformance tests (**T01 through T20**) pass in [`test/conformanceSuite.t
 
 ## ☁️ Google Cloud Console & Serverless Deployment
 
-OptiGreen is fully deployed and operational on **Google Cloud Platform (GCP)**:
+GreenOps is fully deployed and operational on **Google Cloud Platform (GCP)**:
 
 ### 1. Live Google Cloud Run Service (Production Endpoint)
-* **Live Service Endpoint:** **[https://optigreen-368696905831.asia-south1.run.app/](https://optigreen-368696905831.asia-south1.run.app/)**
-* **GCP Project ID:** `optigreen-513511` (Project Number: `368696905831`)
+* **Live Service Endpoint:** **[https://greenops-368696905831.asia-south1.run.app/](https://greenops-368696905831.asia-south1.run.app/)**
+* **GCP Project ID:** `greenops-513511` (Project Number: `368696905831`)
 * **Region:** `asia-south1` (Mumbai)
 * **Serverless Architecture:** Fully managed container service listening on port `8080`, autoscaling dynamically with request-based billing.
 * **Authentication:** Configured for public access (`--allow-unauthenticated`) to allow external automated CI/CD webhooks and judge evaluation.
 
 ### 2. Continuous Deployment via Google Cloud Build
-* Automated GitOps continuous deployment pipeline linked directly to the repository `Jacksonfio/Optigreen` (`^main$`).
+* Automated GitOps continuous deployment pipeline linked directly to the repository `Jacksonfio/Greenops` (`^main$`).
 * Uses root multi-stage [`Dockerfile`](Dockerfile) with Node.js 20 Alpine and optimized production esbuild bundle.
 * On every commit push to `main`, Cloud Build automatically builds, tests, and deploys a new revision with zero downtime.
 
 ### 3. Google Cloud Architecture & Multi-Cloud Infrastructure as Code
 * **Terraform HCL:** Complete GCP provisioning defined in [`infra/terraform/gcp_main.tf`](infra/terraform/gcp_main.tf) declaring Cloud Run, Artifact Registry, and Pub/Sub event streams.
-* **Event Stream Bus:** Google Cloud Pub/Sub topic architecture (`optigreen-pipeline-events`) for asynchronous fan-out of heavy compiler and container build jobs.
+* **Event Stream Bus:** Google Cloud Pub/Sub topic architecture (`greenops-pipeline-events`) for asynchronous fan-out of heavy compiler and container build jobs.
 * **Warm Artifact Caching:** Google Artifact Registry multi-region warm caching architecture for rapid cross-region layer downloads.
 
 ---
@@ -170,22 +170,22 @@ Carbon savings are calculated using the official **Greenhouse Gas (GHG) Protocol
 
 $$\text{Emissions } (gCO_2eq) = \text{Compute Duration (h)} \times \text{Server Power (kW)} \times \text{PUE} \times I_{\text{grid}} (gCO_2eq/\text{kWh})$$
 
-All models apply a standardized hyperscaler **PUE of 1.15** across all enterprise regions. OptiGreen evaluates two canonical enterprise workload profiles:
+All models apply a standardized hyperscaler **PUE of 1.15** across all enterprise regions. GreenOps evaluates two canonical enterprise workload profiles:
 
 #### Profile A: Standard CI/CD Microservice Runner (4 vCPU, 16 GB RAM, 250 W / 15 Minutes)
 * **Energy Consumption:** $0.25\text{ kW} \times 0.25\text{ h} \times 1.15 = \mathbf{0.0719\text{ kWh}}$
 * **Baseline (Frankfurt `eu-central-1` / 412 gCO₂eq/kWh):** $0.0719\text{ kWh} \times 412\text{ g} = \mathbf{29.6\text{ gCO}_2\text{eq}}$
-* **OptiGreen Reroute (Stockholm `eu-north-1` / 25 gCO₂eq/kWh):** $0.0719\text{ kWh} \times 25\text{ g} = \mathbf{1.8\text{ gCO}_2\text{eq}}$
+* **GreenOps Reroute (Stockholm `eu-north-1` / 25 gCO₂eq/kWh):** $0.0719\text{ kWh} \times 25\text{ g} = \mathbf{1.8\text{ gCO}_2\text{eq}}$
 * **Net Reduction per Microservice Build:** $\mathbf{93.9\%}$ emissions avoided for that build.
 
 #### Profile B: Heavy Batch / ML Integration Test Job (16 vCPU, 64 GB RAM, 2.5 kW / 1.5 Hours)
 * **Energy Consumption:** $2.5\text{ kW} \times 1.5\text{ h} \times 1.15 = \mathbf{4.3125\text{ kWh}}$
 * **Baseline (Frankfurt `eu-central-1` / 412 gCO₂eq/kWh):** $4.3125\text{ kWh} \times 412\text{ g} = \mathbf{1,776.8\text{ gCO}_2\text{eq (1.78 kg)}}$
-* **OptiGreen Reroute (Stockholm `eu-north-1` / 25 gCO₂eq/kWh):** $4.3125\text{ kWh} \times 25\text{ g} = \mathbf{107.8\text{ gCO}_2\text{eq (0.11 kg)}}$
+* **GreenOps Reroute (Stockholm `eu-north-1` / 25 gCO₂eq/kWh):** $4.3125\text{ kWh} \times 25\text{ g} = \mathbf{107.8\text{ gCO}_2\text{eq (0.11 kg)}}$
 * **Net Reduction per Batch Build:** $\mathbf{93.9\%}$ emissions avoided for that build.
 
 #### Empirical 1,000-Job Enterprise Portfolio Benchmark:
-Rather than asserting theoretical savings, OptiGreen's decision engine was empirically evaluated across a realistic mix of **1,000 simulated enterprise workloads** combining SLA tiers and real-world Pareto WAN data egress checks ([`test/empiricalSimulation.test.ts`](test/empiricalSimulation.test.ts)):
+Rather than asserting theoretical savings, GreenOps's decision engine was empirically evaluated across a realistic mix of **1,000 simulated enterprise workloads** combining SLA tiers and real-world Pareto WAN data egress checks ([`test/empiricalSimulation.test.ts`](test/empiricalSimulation.test.ts)):
 * **Workload Mix:** 107 P1 Hotfixes (10.7%), 594 P2 Features (59.4%), 299 P3 Batch builds (29.9%).
 * **Operational Decisions:**
   * **107 Emergency Overrides (10.7%):** P1 hotfixes dispatched immediately with zero hold latency.
@@ -194,11 +194,11 @@ Rather than asserting theoretical savings, OptiGreen's decision engine was empir
   * **123 Pareto Egress Vetoes & Holds (12.3%):** Heavy container builds where WAN egress cost would exceed carbon savings, held for local green surplus windows.
 * **Measured Portfolio Results:**
   * **Unoptimized Baseline:** $345.84\text{ kg CO}_2\text{e}$
-  * **OptiGreen Orchestrated:** $154.18\text{ kg CO}_2\text{e}$
+  * **GreenOps Orchestrated:** $154.18\text{ kg CO}_2\text{e}$
   * **Net Carbon Abated:** $\mathbf{191.66\text{ kg CO}_2\text{e}}$ (**55.4% measured portfolio carbon reduction**).
 
 ### 3. Broad Market Usability & Low Adoption Friction
-* **Universal Compatibility:** OptiGreen acts as an HTTP pre-deployment gate. It integrates with **GitHub Actions, GitLab CI, CircleCI, Bitbucket, and Jenkins** using a single 10-line YAML step (`curl POST /api/queue/enqueue`). Developers don't change their Dockerfiles or build scripts.
+* **Universal Compatibility:** GreenOps acts as an HTTP pre-deployment gate. It integrates with **GitHub Actions, GitLab CI, CircleCI, Bitbucket, and Jenkins** using a single 10-line YAML step (`curl POST /api/queue/enqueue`). Developers don't change their Dockerfiles or build scripts.
 * **Developer Velocity Preservation:**
   * `P1_HOTFIX`: Bypasses holds instantly (0ms delay) with audit logging.
   * `P2_FEATURE`: Capped at a strict 60-minute maximum deferral before auto-releasing via EventBridge.
@@ -215,7 +215,7 @@ Rather than asserting theoretical savings, OptiGreen's decision engine was empir
 
 ### 📺 Official Video Walkthrough & Live Demo
 
-[![Watch OptiGreen Platform Demo](https://img.youtube.com/vi/oRBP14U7Qec/maxresdefault.jpg)](https://www.youtube.com/watch?v=oRBP14U7Qec)
+[![Watch GreenOps Platform Demo](https://img.youtube.com/vi/oRBP14U7Qec/maxresdefault.jpg)](https://www.youtube.com/watch?v=oRBP14U7Qec)
 
 > 🎥 **Direct Video Link:** [**https://www.youtube.com/watch?v=oRBP14U7Qec**](https://www.youtube.com/watch?v=oRBP14U7Qec)  
 > ⚡ **Demo Coverage:** Real-time GitHub webhook interception, live 17-region electricity grid telemetry, Gemini AI sustainability advisory, mathematical Pareto egress cost vs. carbon arbitrage evaluation, speculative pre-building, and tamper-evident SHA-256 CSRD ESG audit ledger verification.
@@ -223,7 +223,7 @@ Rather than asserting theoretical savings, OptiGreen's decision engine was empir
 ---
 
 ### 1. The Core User Journey
-1. **Developer Commits Code**: A commit triggers the OptiGreen Webhook Interceptor.
+1. **Developer Commits Code**: A commit triggers the GreenOps Webhook Interceptor.
 2. **Real-Time Telemetry & SLA Evaluation**: The engine queries regional grid intensity ($gCO_2eq/kWh$) against organization carbon thresholds ($250 gCO_2/kWh$) and the commit's SLA tier (`P1_HOTFIX`, `P2_FEATURE`, `P3_BATCH`).
 3. **Gemini 2.5 Flash Multi-Constraint Reasoning**: When grid emissions are high, Gemini 2.5 Flash evaluates alternative regions, network egress penalties, and optimal solar/wind time windows.
 4. **Action Dispatch**: Workload either dispatches immediately to green compute (`PROCEED`), routes to a cleaner region (`REROUTE`), or queues in AWS SQS (`HELD`).
@@ -242,7 +242,7 @@ Rather than asserting theoretical savings, OptiGreen's decision engine was empir
 
 ### Feature Comparison with Existing Tooling
 
-| Capability | Standard CI/CD (GitHub/GitLab) | Static Carbon Tools (Kepler / CCF) | OptiGreen (This Project) |
+| Capability | Standard CI/CD (GitHub/GitLab) | Static Carbon Tools (Kepler / CCF) | GreenOps (This Project) |
 | :--- | :--- | :--- | :--- |
 | **Grid Awareness** | ❌ Blind execution in fixed region | ⚠️ Post-hoc static reporting after emissions occurred | ✅ **Pre-emptive, real-time grid interception** |
 | **Orchestration** | ❌ Run immediately or manual trigger | ❌ Read-only metric dashboards | ✅ **Automated hold, route, speculative build, and SLA escalation** |
@@ -251,7 +251,7 @@ Rather than asserting theoretical savings, OptiGreen's decision engine was empir
 | **Compliance Audit** | ❌ Plain text build logs | ⚠️ Unsigned CSV exports | ✅ **Tamper-evident SHA-256 cryptographic hash-chained ledger** |
 
 ### Key Innovations:
-1. **Speculative Pre-Build & Hold**: Rather than waiting for a merge, OptiGreen pre-builds static dependency layers during transient solar/wind spikes. When the PR is approved, the warmed digest deploys in under 500ms.
+1. **Speculative Pre-Build & Hold**: Rather than waiting for a merge, GreenOps pre-builds static dependency layers during transient solar/wind spikes. When the PR is approved, the warmed digest deploys in under 500ms.
 2. **Pareto Trade-Off Curve**: Solves the real-world tension between carbon reduction and business cost, ensuring workloads are never rerouted if cross-region egress latency or cost exceeds the environmental benefit.
 3. **SLA-Tiered Auto-Escalation**: Preserves developer velocity: hotfixes (`P1_HOTFIX`) instantly bypass carbon restrictions, while features (`P2_FEATURE`) are capped at a 60-minute hold budget before auto-releasing.
 
@@ -259,7 +259,7 @@ Rather than asserting theoretical savings, OptiGreen's decision engine was empir
 
 ## ⚠️ Production vs. Sandbox Dual-Mode Architecture
 
-OptiGreen is built with **enterprise dual-mode flexibility**: every external cloud integration operates with a live production client and an automated, zero-config local sandbox fallback. Reviewers can verify the entire platform offline without credentials, while enterprise users can seamlessly connect real AWS and Gemini infrastructure.
+GreenOps is built with **enterprise dual-mode flexibility**: every external cloud integration operates with a live production client and an automated, zero-config local sandbox fallback. Reviewers can verify the entire platform offline without credentials, while enterprise users can seamlessly connect real AWS and Gemini infrastructure.
 
 The live integration status is inspectable anytime at `GET /api/integrations/status`:
 
@@ -276,17 +276,17 @@ The live integration status is inspectable anytime at `GET /api/integrations/sta
 
 ## 🤖 Use of Google Gemini (Build with Gemini — Chennai Track)
 
-OptiGreen is built for the **Build with Gemini — Chennai** hackathon, targeting the **Best Use of the Google Gemini API** prize category by pushing the boundaries of what's possible with **Google Gemini 2.5 Flash** (`gemini-2.5-flash` / `gemini-2.5-pro`) using the official `@google/genai` TypeScript SDK.
+GreenOps is built for the **Build with Gemini — Chennai** hackathon, targeting the **Best Use of the Google Gemini API** prize category by pushing the boundaries of what's possible with **Google Gemini 2.5 Flash** (`gemini-2.5-flash` / `gemini-2.5-pro`) using the official `@google/genai` TypeScript SDK.
 
 ### 🌟 Active Autonomous Tool Calling (Function Calling with Gemini 2.5 Flash)
 
-Unlike passive chatbots that only generate conversational text, OptiGreen equips Google Gemini with **native function declarations** (`geminiCopilotTools`) using `Type.OBJECT`. Gemini directly inspects cloud infrastructure, calculates multi-region arbitrage math, and drives deployment actions:
+Unlike passive chatbots that only generate conversational text, GreenOps equips Google Gemini with **native function declarations** (`geminiCopilotTools`) using `Type.OBJECT`. Gemini directly inspects cloud infrastructure, calculates multi-region arbitrage math, and drives deployment actions:
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Dev as 👨‍💻 Engineer / Webhook
-    participant Server as ⚡ OptiGreen Server
+    participant Server as ⚡ GreenOps Server
     participant Gemini as 🤖 Google Gemini 2.5 Flash
     participant Engine as 🛡️ Decision Engine / Database
 
@@ -341,32 +341,32 @@ sequenceDiagram
 * Evaluates trade-offs between delivery deadlines and grid emissions, querying live queue depths and regional grid intensities through active tool calls.
 
 #### 2. Research Paper & Contract Synthesizer (`mode: "paper"`)
-* Ingests and synthesizes the formal specification: *OptiGreen: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization*. Explains the 9 formal records, first-class `NO_FEASIBLE_SOLUTION` failure attribution, and 3 conformance levels (L1–L3).
+* Ingests and synthesizes the formal specification: *GreenOps: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization*. Explains the 9 formal records, first-class `NO_FEASIBLE_SOLUTION` failure attribution, and 3 conformance levels (L1–L3).
 
 #### 3. Infrastructure as Code & Pipeline Generator (`mode: "code"`)
-* Generates production-ready `.github/workflows/carbon-aware-pipeline.yml` workflows that query the OptiGreen API gate, and Terraform HCL for multi-cloud container registry replication.
+* Generates production-ready `.github/workflows/carbon-aware-pipeline.yml` workflows that query the GreenOps API gate, and Terraform HCL for multi-cloud container registry replication.
 
 ---
 
 ### 1. Server-Side Security Architecture (Zero Client-Side Leakage)
 A critical security anti-pattern in production AI systems is invoking AI SDKs from the browser, which leaks secret API keys in client-side bundles.
-* **Strict Backend Isolation:** In OptiGreen, `@google/genai` is strictly isolated within the Node.js Express server ([`server.ts`](server.ts)).
+* **Strict Backend Isolation:** In GreenOps, `@google/genai` is strictly isolated within the Node.js Express server ([`server.ts`](server.ts)).
 * `process.env.GEMINI_API_KEY` is loaded exclusively into server memory and never delivered to the client bundle.
 * The frontend React application interacts with Gemini through `/api/ai-optimize` and `/api/gemini/copilot`.
 * **Fail-Closed Security Model & Public Demo Flag:**
-  * When `OPTIGREEN_ADMIN_KEY` is configured in production, mutating administrative endpoints (`POST /api/queue/:id/override`, `POST /eventbridge/trigger`) strictly require an `Authorization: Bearer <token>` header, comparing tokens in constant time using `crypto.timingSafeEqual`.
+  * When `GREENOPS_ADMIN_KEY` is configured in production, mutating administrative endpoints (`POST /api/queue/:id/override`, `POST /eventbridge/trigger`) strictly require an `Authorization: Bearer <token>` header, comparing tokens in constant time using `crypto.timingSafeEqual`.
   * For open hackathon evaluations and sandbox judging, the system supports `DEMO_MODE=true`. When `DEMO_MODE=true` is explicitly configured, administrative endpoints remain open to judges without requiring authentication tokens. Outside explicit demo mode, endpoints fail closed.
   * Inbound GitHub webhooks verify raw-byte HMAC SHA-256 signatures (`X-Hub-Signature-256`) when `WEBHOOK_SECRET` is configured.
 
 ### 2. Two-Tier Hybrid Architecture (Deterministic Edge Gate + Gemini 2.5 Flash Macro-Scheduler)
-A naive AI architecture forces every single git commit to block on a 1500ms LLM round-trip, degrading developer velocity and wasting compute. OptiGreen adopts an **industry-standard two-tier hybrid architecture**:
+A naive AI architecture forces every single git commit to block on a 1500ms LLM round-trip, degrading developer velocity and wasting compute. GreenOps adopts an **industry-standard two-tier hybrid architecture**:
 * **Tier 1 — Sub-Millisecond Deterministic Edge Gate (< 5ms):**
   When a webhook hits `POST /api/queue/enqueue`, the deterministic SLA engine ([`carbonDecisionEngine.ts`](src/services/carbonDecisionEngine.ts)) evaluates threshold boundaries, SLA policies (`P1_HOTFIX` 0ms override, `P2_FEATURE` 60-min limit), and Pareto arbitrage math in under 5 milliseconds. Workloads are instantly queued or deployed without waiting for network LLM latency.
 * **Tier 2 — Google Gemini 2.5 Flash Strategic Macro-Optimizer:**
   Gemini 2.5 Flash operates at the macro orchestration layer (`POST /api/ai-optimize` and `POST /api/gemini/copilot`). As queued workloads accumulate across the multi-cloud topology, Gemini continuously analyzes grid trends, queue backlogs, and multi-region routing trade-offs.
 
 ### 3. Deterministic Structured JSON Schema Enforcement
-OptiGreen enforces **Google Gemini's native structured JSON outputs** via `Type.OBJECT`:
+GreenOps enforces **Google Gemini's native structured JSON outputs** via `Type.OBJECT`:
 
 ```typescript
 const response = await ai.models.generateContent({
@@ -402,7 +402,7 @@ const response = await ai.models.generateContent({
 > **Addressing Real-World Cloud Architecture Constraints**:
 > A common critique of carbon routing is: *"Dynamically routing CI/CD workloads across global regions requires duplicating Docker registries, dealing with cross-region egress costs, and managing VPC/security group boundaries."*
 
-Here is how OptiGreen architecturally resolves these real-world constraints:
+Here is how GreenOps architecturally resolves these real-world constraints:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -415,7 +415,7 @@ Here is how OptiGreen architecturally resolves these real-world constraints:
 │                                                                        │
 │ 2. Regional Runner Scale Sets (VPC Partitioning):                      │
 │    Dedicated GitHub Actions / GitLab self-hosted runner pools exist    │
-│    within regional private VPCs. OptiGreen routes the pipeline by      │
+│    within regional private VPCs. GreenOps routes the pipeline by      │
 │    dispatching a build ticket to the target region's SQS queue,        │
 │    activating the local runner pool with no cross-VPC security breaches│
 │                                                                        │
@@ -440,7 +440,7 @@ Here is how OptiGreen architecturally resolves these real-world constraints:
 │    merge history prevents speculative compute waste on abandoned PRs. │
 │                                                                        │
 │ 6. Developer Ergonomics: Transparent PR Bot & 1-Click Self-Serve Override:│
-│    OptiGreen posts clear GitHub PR / Slack block cards explaining carbon│
+│    GreenOps posts clear GitHub PR / Slack block cards explaining carbon│
 │    holds with a secure 1-click self-serve bypass link (/api/queue/:id/override).│
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -481,7 +481,7 @@ graph TD
     classDef ai fill:#0F2027,stroke:#3B82F6,stroke-width:3px,color:#60A5FA,font-size:16px,font-weight:bold;
     classDef ledger fill:#1C1917,stroke:#F59E0B,stroke-width:3px,color:#FBBF24,font-size:16px,font-weight:bold;
 
-    subgraph Client["🖥️ OptiGreen Control Plane (React 19 + Vite)"]
+    subgraph Client["🖥️ GreenOps Control Plane (React 19 + Vite)"]
         UI["<b>Live Satellite Map</b><br/>(Esri HD & Leaflet)"]:::frontend
         ParetoUI["<b>Pareto Optimizer UI</b><br/>(Cost vs Carbon vs Latency)"]:::frontend
         SpecUI["<b>Speculative Cache</b><br/>(Warm Artifact Manager)"]:::frontend
@@ -613,9 +613,9 @@ sequenceDiagram
 
 ## 🛠️ Infrastructure as Code & Git CI/CD Integration
 
-OptiGreen includes production-grade integration artifacts directly inside the repository:
+GreenOps includes production-grade integration artifacts directly inside the repository:
 
-1. **GitHub Actions Workflow Integration**: Located at [`.github/workflows/carbon-aware-pipeline.yml`](.github/workflows/carbon-aware-pipeline.yml). Shows how real enterprise pipelines intercept jobs, query OptiGreen, and dynamically route deployments.
+1. **GitHub Actions Workflow Integration**: Located at [`.github/workflows/carbon-aware-pipeline.yml`](.github/workflows/carbon-aware-pipeline.yml). Shows how real enterprise pipelines intercept jobs, query GreenOps, and dynamically route deployments.
 2. **Automated CI Test Suite**: Located at [`.github/workflows/ci.yml`](.github/workflows/ci.yml), automatically executing typechecking and unit test verification on every pull request.
 3. **Multi-Cloud Terraform Infrastructure as Code**: Located in [`infra/terraform/`](infra/terraform/). Contains **`gcp_main.tf`** (provisioning Google Cloud Run container service, Cloud Pub/Sub pipeline fanout topic, Firestore collections, and Artifact Registry) alongside **`main.tf`** (provisioning AWS SQS queue, Dead Letter Queue DLQ, ECR Cross-Region Replication, and IAM policies).
 
@@ -630,9 +630,9 @@ npm test
 ```
 
 ### Verified Test Suites:
-* **`test/conformanceSuite.test.ts` (20 tests)**: Evaluates the complete **OptiGreen Semantic Contract (T01 – T20)**, validating the 9 record types (`workload`, `observation`, `candidate`, `constraint`, `objective`, `decision`, `action`, `outcome`, `audit`), `NO_FEASIBLE_SOLUTION` first-class recording with failure attribution, error taxonomy (`E_SCHEMA`, `E_UNIT`, `E_VERSION`, `E_CONSTRAINT`, `E_POLICY`, `E_REF`), and 3 conformance levels (L1, L2, L3).
+* **`test/conformanceSuite.test.ts` (20 tests)**: Evaluates the complete **GreenOps Semantic Contract (T01 – T20)**, validating the 9 record types (`workload`, `observation`, `candidate`, `constraint`, `objective`, `decision`, `action`, `outcome`, `audit`), `NO_FEASIBLE_SOLUTION` first-class recording with failure attribution, error taxonomy (`E_SCHEMA`, `E_UNIT`, `E_VERSION`, `E_CONSTRAINT`, `E_POLICY`, `E_REF`), and 3 conformance levels (L1, L2, L3).
 * **`test/enterpriseDrawbacks.test.ts` (10 tests)**: Validates solutions to the 5 enterprise cloud dilemmas: Data Affinity Matrix enforcement, WAN latency penalty modeling, PR merge probability classifier ($\ge 85\%$), verified historical grid telemetry replay, and 1-click self-serve developer queue overrides.
-* **`test/apiEndpoints.test.ts` (16 tests)**: Integration tests verifying REST endpoints (`/api/health`, `/api/integrations/status`, `/api/carbon/all-regions`, `/api/ledger`, `/api/queue/enqueue`, `/api/settings/threshold`, `/api/ai-optimize`, `/api/optigreen/conformance`, `/api/optigreen/solve`, `/api/gemini/copilot`, `/api/database/stats`, `/api/gemini/status`, `/api/runner/executions`, and `/api/runner/execute-demo`).
+* **`test/apiEndpoints.test.ts` (16 tests)**: Integration tests verifying REST endpoints (`/api/health`, `/api/integrations/status`, `/api/carbon/all-regions`, `/api/ledger`, `/api/queue/enqueue`, `/api/settings/threshold`, `/api/ai-optimize`, `/api/greenops/conformance`, `/api/greenops/solve`, `/api/gemini/copilot`, `/api/database/stats`, `/api/gemini/status`, `/api/runner/executions`, and `/api/runner/execute-demo`).
 * **`test/carbonDecisionEngine.test.ts` (11 tests)**: Verifies PROCEED decisions, HELD queues, P1 hotfixes, P2 60-min SLA auto-escalation, boundary math, and **Pareto Egress vs. Carbon Arbitrage** (vetoing migrations where bandwidth costs exceed emissions value).
 * **`test/geminiCriticalPath.test.ts` (8 tests)**: Verifies Google Gemini 2.5 Flash active tool calling on the deployment critical path, handling live dynamic reroutes, SLA overrides, and error fallbacks.
 * **`test/deploymentInterceptor.test.ts` (7 tests)**: Verifies exponential backoff calculations, retry recovery, maximum retry exhaustion, circuit-breaker tripping, open state rejection, and manual state reset.
@@ -646,16 +646,16 @@ npm test
 
 ## 📡 REST API Reference
 
-### 1. OptiGreen Research Contract Conformance
+### 1. GreenOps Research Contract Conformance
 ```http
-GET /api/optigreen/conformance
+GET /api/greenops/conformance
 ```
 **Response Sample (`200 OK` — Dynamically Executed Live):**
 ```json
 {
   "contractVersion": "1.0.0",
   "specification": {
-    "title": "OptiGreen: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization",
+    "title": "GreenOps: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization",
     "status": "Proposed Standard Specification v1.0.0",
     "domain": "Cloud Infrastructure & Sustainable CI/CD Systems"
   },
@@ -690,7 +690,7 @@ GET /api/optigreen/conformance
 
 ### 2. Semantic Multi-Objective Solver & Action Dispatch
 ```http
-POST /api/optigreen/solve
+POST /api/greenops/solve
 Content-Type: application/json
 
 {
@@ -791,7 +791,7 @@ Separates scheduling decision logic from physical runner execution, recording th
 ## 🗂️ Project Directory Structure
 
 ```
-optigreen-scheduler/
+greenops-scheduler/
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml                     # Automated test & typecheck pipeline
@@ -799,7 +799,7 @@ optigreen-scheduler/
 ├── Dockerfile                         # Production multi-stage Google Cloud Run container
 ├── cloudbuild.yaml                    # Google Cloud Build CI/CD automation pipeline
 ├── firebase.json                      # Firebase Hosting & Cloud Run edge rewrites
-├── .firebaserc                        # Firebase project targeting (optigreen-prod)
+├── .firebaserc                        # Firebase project targeting (greenops-prod)
 ├── infra/
 │   └── terraform/
 │       ├── gcp_main.tf                # Google Cloud Run, Pub/Sub, Firestore & Artifact Registry
@@ -811,7 +811,7 @@ optigreen-scheduler/
 │   ├── index.css                      # Tailwind styling & theme
 │   ├── types.ts                       # Shared TypeScript interfaces
 │   ├── contracts/
-│   │   └── optigreenContract.ts       # 9 semantic records, NO_FEASIBLE_SOLUTION, L1-L3 & error taxonomy
+│   │   └── greenopsContract.ts       # 9 semantic records, NO_FEASIBLE_SOLUTION, L1-L3 & error taxonomy
 │   ├── services/
 │   │   ├── carbonDecisionEngine.ts    # SLA decision engine, Data Affinity matrix & Pareto egress solver
 │   │   ├── historicalGridService.ts   # 24-hour verified historical grid telemetry replay service
@@ -838,7 +838,7 @@ optigreen-scheduler/
 │       ├── QueueView.tsx              # Live SQS queue viewer
 │       └── SpeculativeCacheView.tsx   # Speculative pre-build cache
 ├── test/
-│   ├── conformanceSuite.test.ts       # T01-T20 OptiGreen paper conformance tests (20 passed)
+│   ├── conformanceSuite.test.ts       # T01-T20 GreenOps paper conformance tests (20 passed)
 │   ├── enterpriseDrawbacks.test.ts    # 5 enterprise cloud dilemma tests (10 passed)
 │   ├── apiEndpoints.test.ts           # REST API & solver integration tests (12 passed)
 │   ├── carbonDecisionEngine.test.ts   # SLA policy & Pareto arbitrage tests (11 passed)
@@ -867,8 +867,8 @@ optigreen-scheduler/
 
 ### 1. Installation
 ```bash
-git clone https://github.com/Jacksonfio/Optigreen.git
-cd Optigreen
+git clone https://github.com/Jacksonfio/Greenops.git
+cd Greenops
 npm install
 ```
 
@@ -893,7 +893,7 @@ Open **`http://localhost:3000`** in your browser.
 
 ## 🛡️ ESG & CSRD Audit Compliance
 
-OptiGreen issues tamper-evident JSON audit blocks matching **CSRD Scope 3 Category 1** guidelines:
+GreenOps issues tamper-evident JSON audit blocks matching **CSRD Scope 3 Category 1** guidelines:
 
 ```json
 {
@@ -915,7 +915,7 @@ OptiGreen issues tamper-evident JSON audit blocks matching **CSRD Scope 3 Catego
 
 ## ⚖️ System Assumptions & Engineering Limitations
 
-In the interest of full technical transparency, OptiGreen explicitly documents its operational boundaries and engineering assumptions:
+In the interest of full technical transparency, GreenOps explicitly documents its operational boundaries and engineering assumptions:
 
 1. **Persistence & Scalability Scope**:
    * On Google Cloud Run, container filesystems are ephemeral. The live production service operates under a serialized single-writer model (`maxScale: 1`) to ensure local consistency.

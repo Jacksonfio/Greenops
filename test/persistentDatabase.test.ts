@@ -9,7 +9,7 @@ import path from 'path';
 import fs from 'fs';
 import { PersistentDatabase } from '../src/services/persistentDatabase';
 
-describe('OptiGreen Persistent Database Service', () => {
+describe('GreenOps Persistent Database Service', () => {
   const testDbPath = path.join(process.cwd(), 'data', 'test_store.json');
 
   beforeEach(() => {

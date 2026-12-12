@@ -54,12 +54,12 @@ class GoogleCloudClient {
 
   constructor() {
     this.config = {
-      projectId: process.env.GOOGLE_CLOUD_PROJECT || process.env.GCP_PROJECT || 'optigreen-513511',
+      projectId: process.env.GOOGLE_CLOUD_PROJECT || process.env.GCP_PROJECT || 'greenops-513511',
       region: process.env.GOOGLE_CLOUD_REGION || 'asia-south1',
-      cloudRunService: process.env.K_SERVICE || 'optigreen',
-      pubsubTopic: 'projects/optigreen-513511/topics/pipeline-events',
-      firestoreCollection: 'optigreen-audit-ledger',
-      artifactRegistry: 'asia-south1-docker.pkg.dev/optigreen-513511/cloud-run-source-deploy/optigreen'
+      cloudRunService: process.env.K_SERVICE || 'greenops',
+      pubsubTopic: 'projects/greenops-513511/topics/pipeline-events',
+      firestoreCollection: 'greenops-audit-ledger',
+      artifactRegistry: 'asia-south1-docker.pkg.dev/greenops-513511/cloud-run-source-deploy/greenops'
     };
   }
 
@@ -108,7 +108,7 @@ class GoogleCloudClient {
       primaryRegion: this.config.region,
       cloudRun: {
         serviceName: this.config.cloudRunService,
-        endpoint: 'https://optigreen-368696905831.asia-south1.run.app',
+        endpoint: 'https://greenops-368696905831.asia-south1.run.app',
         trafficPct: 100,
         containerPort: Number(process.env.PORT) || 8080
       },

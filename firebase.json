@@ -10,7 +10,7 @@
       {
         "source": "/api/**",
         "run": {
-          "serviceId": "optigreen",
+          "serviceId": "greenops",
           "region": "asia-south1"
         }
       },

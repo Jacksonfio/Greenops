@@ -1,5 +1,5 @@
 /**
- * OptiGreen: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization
+ * GreenOps: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization
  * Reference Implementation
  *
  * Implements the 9 lifecycle records, first-class NO_FEASIBLE_SOLUTION handling,
@@ -10,10 +10,10 @@
 import { createHash } from 'crypto';
 import { evaluateCrossRegionMigration } from '../services/carbonDecisionEngine';
 
-export const OPTIGREEN_CONTRACT_VERSION = '1.0.0';
+export const GREENOPS_CONTRACT_VERSION = '1.0.0';
 
-// Standardized OptiGreen Error Codes
-export type OptiGreenErrorCode =
+// Standardized GreenOps Error Codes
+export type GreenOpsErrorCode =
   | 'E_SCHEMA'      // Malformed record, missing required field, or invalid type
   | 'E_UNIT'        // Invalid or unconvertible measurement unit
   | 'E_VERSION'     // Unsupported semantic contract version
@@ -21,13 +21,13 @@ export type OptiGreenErrorCode =
   | 'E_POLICY'      // Enterprise governance policy violation (e.g. egress arbitrage)
   | 'E_REF';        // Broken foreign reference between lifecycle records
 
-export class OptiGreenContractError extends Error {
-  public code: OptiGreenErrorCode;
+export class GreenOpsContractError extends Error {
+  public code: GreenOpsErrorCode;
   public details?: unknown;
 
-  constructor(code: OptiGreenErrorCode, message: string, details?: unknown) {
+  constructor(code: GreenOpsErrorCode, message: string, details?: unknown) {
     super(`[${code}] ${message}`);
-    this.name = 'OptiGreenContractError';
+    this.name = 'GreenOpsContractError';
     this.code = code;
     this.details = details;
   }
@@ -211,8 +211,8 @@ export interface AuditRecord {
   timestamp: string;
 }
 
-// Union of all OptiGreen record types
-export type OptiGreenRecord =
+// Union of all GreenOps record types
+export type GreenOpsRecord =
   | WorkloadRecord
   | ObservationRecord
   | CandidateRecord
@@ -232,94 +232,94 @@ export function computeRecordHash(record: object): string {
 }
 
 // -----------------------------------------------------------------------------
-// Validation Utilities (Throws OptiGreenContractError on violation)
+// Validation Utilities (Throws GreenOpsContractError on violation)
 // -----------------------------------------------------------------------------
 export function validateWorkloadRecord(record: any): asserts record is WorkloadRecord {
   if (!record || typeof record !== 'object') {
-    throw new OptiGreenContractError('E_SCHEMA', 'Workload record must be a non-null object');
+    throw new GreenOpsContractError('E_SCHEMA', 'Workload record must be a non-null object');
   }
-  if (record.version !== OPTIGREEN_CONTRACT_VERSION) {
-    throw new OptiGreenContractError('E_VERSION', `Unsupported contract version ${record.version}; expected ${OPTIGREEN_CONTRACT_VERSION}`);
+  if (record.version !== GREENOPS_CONTRACT_VERSION) {
+    throw new GreenOpsContractError('E_VERSION', `Unsupported contract version ${record.version}; expected ${GREENOPS_CONTRACT_VERSION}`);
   }
   if (record.record_type !== 'workload') {
-    throw new OptiGreenContractError('E_SCHEMA', `Invalid record_type "${record.record_type}", expected "workload"`);
+    throw new GreenOpsContractError('E_SCHEMA', `Invalid record_type "${record.record_type}", expected "workload"`);
   }
   if (!record.workload_id || typeof record.workload_id !== 'string') {
-    throw new OptiGreenContractError('E_SCHEMA', 'workload_id is required and must be a string');
+    throw new GreenOpsContractError('E_SCHEMA', 'workload_id is required and must be a string');
   }
   if (!record.repo || !record.commit_sha || !record.workflow_name) {
-    throw new OptiGreenContractError('E_SCHEMA', 'repo, commit_sha, and workflow_name are required fields');
+    throw new GreenOpsContractError('E_SCHEMA', 'repo, commit_sha, and workflow_name are required fields');
   }
   if (!['P1_HOTFIX', 'P2_FEATURE', 'P3_BATCH'].includes(record.sla_tier)) {
-    throw new OptiGreenContractError('E_SCHEMA', `Invalid sla_tier: ${record.sla_tier}`);
+    throw new GreenOpsContractError('E_SCHEMA', `Invalid sla_tier: ${record.sla_tier}`);
   }
   if (typeof record.max_duration_seconds !== 'number' || record.max_duration_seconds <= 0) {
-    throw new OptiGreenContractError('E_SCHEMA', 'max_duration_seconds must be a positive number');
+    throw new GreenOpsContractError('E_SCHEMA', 'max_duration_seconds must be a positive number');
   }
 }
 
 export function validateObservationRecord(record: any): asserts record is ObservationRecord {
   if (!record || typeof record !== 'object') {
-    throw new OptiGreenContractError('E_SCHEMA', 'Observation record must be a non-null object');
+    throw new GreenOpsContractError('E_SCHEMA', 'Observation record must be a non-null object');
   }
-  if (record.version !== OPTIGREEN_CONTRACT_VERSION) {
-    throw new OptiGreenContractError('E_VERSION', `Unsupported contract version ${record.version}`);
+  if (record.version !== GREENOPS_CONTRACT_VERSION) {
+    throw new GreenOpsContractError('E_VERSION', `Unsupported contract version ${record.version}`);
   }
   if (record.record_type !== 'observation') {
-    throw new OptiGreenContractError('E_SCHEMA', `Invalid record_type "${record.record_type}", expected "observation"`);
+    throw new GreenOpsContractError('E_SCHEMA', `Invalid record_type "${record.record_type}", expected "observation"`);
   }
   if (!record.carbon_intensity || typeof record.carbon_intensity.value !== 'number') {
-    throw new OptiGreenContractError('E_SCHEMA', 'carbon_intensity.value must be a valid number');
+    throw new GreenOpsContractError('E_SCHEMA', 'carbon_intensity.value must be a valid number');
   }
   if (record.carbon_intensity.unit !== 'gCO2eq/kWh') {
-    throw new OptiGreenContractError('E_UNIT', `Invalid carbon intensity unit "${record.carbon_intensity.unit}"; expected "gCO2eq/kWh"`);
+    throw new GreenOpsContractError('E_UNIT', `Invalid carbon intensity unit "${record.carbon_intensity.unit}"; expected "gCO2eq/kWh"`);
   }
   if (record.electricity_price_usd_kwh && record.electricity_price_usd_kwh.unit !== 'USD/kWh') {
-    throw new OptiGreenContractError('E_UNIT', `Invalid electricity price unit "${record.electricity_price_usd_kwh.unit}"; expected "USD/kWh"`);
+    throw new GreenOpsContractError('E_UNIT', `Invalid electricity price unit "${record.electricity_price_usd_kwh.unit}"; expected "USD/kWh"`);
   }
 }
 
 export function validateCandidateRecord(record: any): asserts record is CandidateRecord {
   if (!record || typeof record !== 'object') {
-    throw new OptiGreenContractError('E_SCHEMA', 'Candidate record must be a non-null object');
+    throw new GreenOpsContractError('E_SCHEMA', 'Candidate record must be a non-null object');
   }
-  if (record.version !== OPTIGREEN_CONTRACT_VERSION) {
-    throw new OptiGreenContractError('E_VERSION', `Unsupported contract version ${record.version}`);
+  if (record.version !== GREENOPS_CONTRACT_VERSION) {
+    throw new GreenOpsContractError('E_VERSION', `Unsupported contract version ${record.version}`);
   }
   if (record.record_type !== 'candidate') {
-    throw new OptiGreenContractError('E_SCHEMA', `Invalid record_type "${record.record_type}", expected "candidate"`);
+    throw new GreenOpsContractError('E_SCHEMA', `Invalid record_type "${record.record_type}", expected "candidate"`);
   }
   if (!record.candidate_id || !record.workload_id) {
-    throw new OptiGreenContractError('E_SCHEMA', 'candidate_id and workload_id are required');
+    throw new GreenOpsContractError('E_SCHEMA', 'candidate_id and workload_id are required');
   }
   if (!record.dimensions?.location?.region || !record.dimensions?.timing || !record.dimensions?.execution_path || !record.dimensions?.resource_config) {
-    throw new OptiGreenContractError('E_SCHEMA', 'Candidate dimensions must include location, timing, execution_path, and resource_config');
+    throw new GreenOpsContractError('E_SCHEMA', 'Candidate dimensions must include location, timing, execution_path, and resource_config');
   }
   if (!record.predicted_metrics || typeof record.predicted_metrics.carbon_emissions_grams !== 'number') {
-    throw new OptiGreenContractError('E_SCHEMA', 'Candidate must include predicted_metrics with carbon_emissions_grams');
+    throw new GreenOpsContractError('E_SCHEMA', 'Candidate must include predicted_metrics with carbon_emissions_grams');
   }
 }
 
 export function validateOutcomeRecord(record: any): asserts record is OutcomeRecord {
   if (!record || typeof record !== 'object') {
-    throw new OptiGreenContractError('E_SCHEMA', 'Outcome record must be a non-null object');
+    throw new GreenOpsContractError('E_SCHEMA', 'Outcome record must be a non-null object');
   }
-  if (record.version !== OPTIGREEN_CONTRACT_VERSION) {
-    throw new OptiGreenContractError('E_VERSION', `Unsupported contract version ${record.version}`);
+  if (record.version !== GREENOPS_CONTRACT_VERSION) {
+    throw new GreenOpsContractError('E_VERSION', `Unsupported contract version ${record.version}`);
   }
   if (record.record_type !== 'outcome') {
-    throw new OptiGreenContractError('E_SCHEMA', `Invalid record_type "${record.record_type}", expected "outcome"`);
+    throw new GreenOpsContractError('E_SCHEMA', `Invalid record_type "${record.record_type}", expected "outcome"`);
   }
   if (typeof record.actual_energy_kwh !== 'number' || record.actual_energy_kwh < 0) {
-    throw new OptiGreenContractError('E_UNIT', 'actual_energy_kwh must be a non-negative number');
+    throw new GreenOpsContractError('E_UNIT', 'actual_energy_kwh must be a non-negative number');
   }
   if (typeof record.actual_carbon_emissions_grams !== 'number' || record.actual_carbon_emissions_grams < 0) {
-    throw new OptiGreenContractError('E_UNIT', 'actual_carbon_emissions_grams must be a non-negative number');
+    throw new GreenOpsContractError('E_UNIT', 'actual_carbon_emissions_grams must be a non-negative number');
   }
 }
 
 // -----------------------------------------------------------------------------
-// Decision Engine Solver (Implements OptiGreen Semantic Multi-Objective Optimization)
+// Decision Engine Solver (Implements GreenOps Semantic Multi-Objective Optimization)
 // -----------------------------------------------------------------------------
 export interface SolveDecisionInput {
   workload: WorkloadRecord;
@@ -329,7 +329,7 @@ export interface SolveDecisionInput {
   objectives: ObjectiveRecord;
 }
 
-export function solveOptiGreenDecision(input: SolveDecisionInput): DecisionRecord {
+export function solveGreenOpsDecision(input: SolveDecisionInput): DecisionRecord {
   const { workload, candidates, constraints, objectives } = input;
 
   validateWorkloadRecord(workload);
@@ -343,7 +343,7 @@ export function solveOptiGreenDecision(input: SolveDecisionInput): DecisionRecor
 
   for (const candidate of candidates) {
     if (candidate.workload_id !== workload.workload_id) {
-      throw new OptiGreenContractError('E_REF', `Candidate ${candidate.candidate_id} references foreign workload ${candidate.workload_id}`);
+      throw new GreenOpsContractError('E_REF', `Candidate ${candidate.candidate_id} references foreign workload ${candidate.workload_id}`);
     }
 
     const violations: string[] = [];
@@ -397,10 +397,10 @@ export function solveOptiGreenDecision(input: SolveDecisionInput): DecisionRecor
     }
   }
 
-  // If NO candidate is feasible, OptiGreen records a first-class NO_FEASIBLE_SOLUTION
+  // If NO candidate is feasible, GreenOps records a first-class NO_FEASIBLE_SOLUTION
   if (feasibleCandidates.length === 0) {
     return {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'decision',
       decision_id: `dec-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
       workload_id: workload.workload_id,
@@ -421,7 +421,7 @@ export function solveOptiGreenDecision(input: SolveDecisionInput): DecisionRecor
   const best = feasibleCandidates[0];
 
   return {
-    version: OPTIGREEN_CONTRACT_VERSION,
+    version: GREENOPS_CONTRACT_VERSION,
     record_type: 'decision',
     decision_id: `dec-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
     workload_id: workload.workload_id,
@@ -445,12 +445,12 @@ export function createActionFromDecision(
   candidate?: CandidateRecord
 ): ActionRecord {
   if (decision.workload_id !== workload.workload_id) {
-    throw new OptiGreenContractError('E_REF', `Decision workload_id ${decision.workload_id} does not match workload ${workload.workload_id}`);
+    throw new GreenOpsContractError('E_REF', `Decision workload_id ${decision.workload_id} does not match workload ${workload.workload_id}`);
   }
 
   if (decision.decision === 'NO_FEASIBLE_SOLUTION') {
     return {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'action',
       action_id: `act-${Date.now()}`,
       decision_id: decision.decision_id,
@@ -459,7 +459,7 @@ export function createActionFromDecision(
       target_region: 'local-fallback',
       target_runner_label: 'fallback-runner',
       environment_overrides: {
-        OPTIGREEN_STATUS: 'HELD_NO_FEASIBLE_SOLUTION',
+        GREENOPS_STATUS: 'HELD_NO_FEASIBLE_SOLUTION',
         FALLBACK_POLICY: decision.fallback_policy ?? 'DEFER'
       },
       dispatch_status: 'QUEUED'
@@ -467,11 +467,11 @@ export function createActionFromDecision(
   }
 
   if (!candidate || candidate.candidate_id !== decision.candidate_id) {
-    throw new OptiGreenContractError('E_REF', `Candidate not found or mismatch for selected decision candidate ${decision.candidate_id}`);
+    throw new GreenOpsContractError('E_REF', `Candidate not found or mismatch for selected decision candidate ${decision.candidate_id}`);
   }
 
   return {
-    version: OPTIGREEN_CONTRACT_VERSION,
+    version: GREENOPS_CONTRACT_VERSION,
     record_type: 'action',
     action_id: `act-${Date.now()}`,
     decision_id: decision.decision_id,
@@ -480,9 +480,9 @@ export function createActionFromDecision(
     target_region: candidate.dimensions.location.region,
     target_runner_label: `runner-${candidate.dimensions.location.region}-${candidate.dimensions.resource_config.instance_family}`,
     environment_overrides: {
-      OPTIGREEN_SCHEDULED_START: candidate.dimensions.timing.scheduled_start,
-      OPTIGREEN_EXECUTION_PATH: candidate.dimensions.execution_path,
-      OPTIGREEN_REGION: candidate.dimensions.location.region
+      GREENOPS_SCHEDULED_START: candidate.dimensions.timing.scheduled_start,
+      GREENOPS_EXECUTION_PATH: candidate.dimensions.execution_path,
+      GREENOPS_REGION: candidate.dimensions.location.region
     },
     dispatch_status: 'DISPATCHED'
   };
@@ -518,7 +518,7 @@ export function createAuditProvenance(
     .digest('hex');
 
   return {
-    version: OPTIGREEN_CONTRACT_VERSION,
+    version: GREENOPS_CONTRACT_VERSION,
     record_type: 'audit',
     audit_id: `aud-${Date.now()}`,
     workload_id: workload.workload_id,
@@ -558,12 +558,12 @@ export interface ConformanceSuiteExecution {
   testResults: ConformanceTestResult[];
 }
 
-export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
+export function runGreenOpsConformanceRunner(): ConformanceSuiteExecution {
   const startTime = Date.now();
   const testResults: ConformanceTestResult[] = [];
 
   const sampleWorkload: WorkloadRecord = {
-    version: OPTIGREEN_CONTRACT_VERSION,
+    version: GREENOPS_CONTRACT_VERSION,
     record_type: 'workload',
     workload_id: 'wl-prod-build-001',
     repo: 'acme/core-checkout',
@@ -576,7 +576,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   };
 
   const sampleObservation: ObservationRecord = {
-    version: OPTIGREEN_CONTRACT_VERSION,
+    version: GREENOPS_CONTRACT_VERSION,
     record_type: 'observation',
     observation_id: 'obs-001',
     timestamp: new Date().toISOString(),
@@ -613,7 +613,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
     try {
       validateWorkloadRecord({ ...sampleWorkload, repo: '' as any });
     } catch (e: any) {
-      if (e instanceof OptiGreenContractError && e.code === 'E_SCHEMA') thrown = true;
+      if (e instanceof GreenOpsContractError && e.code === 'E_SCHEMA') thrown = true;
     }
     if (!thrown) throw new Error('Expected E_SCHEMA error was not thrown');
   });
@@ -624,7 +624,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
     try {
       validateWorkloadRecord({ ...sampleWorkload, version: '9.9.9' });
     } catch (e: any) {
-      if (e instanceof OptiGreenContractError && e.code === 'E_VERSION') thrown = true;
+      if (e instanceof GreenOpsContractError && e.code === 'E_VERSION') thrown = true;
     }
     if (!thrown) throw new Error('Expected E_VERSION error was not thrown');
   });
@@ -643,7 +643,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
         carbon_intensity: { value: 400, unit: 'lbs-CO2/MWh' as any }
       });
     } catch (e: any) {
-      if (e instanceof OptiGreenContractError && e.code === 'E_UNIT') thrown = true;
+      if (e instanceof GreenOpsContractError && e.code === 'E_UNIT') thrown = true;
     }
     if (!thrown) throw new Error('Expected E_UNIT error was not thrown');
   });
@@ -651,7 +651,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T06: Generates candidate records spanning 4 execution dimensions
   executeTest('T06', 'Generates candidate records spanning 4 execution dimensions', 'L2', () => {
     const candidate: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-eu-north1-spot',
       workload_id: sampleWorkload.workload_id,
@@ -673,7 +673,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T07: Validates candidate record schema integrity
   executeTest('T07', 'Validates candidate record schema integrity', 'L2', () => {
     const candidate: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-001',
       workload_id: sampleWorkload.workload_id,
@@ -695,7 +695,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T08: Verifies constraint record structure and mandatory rules
   executeTest('T08', 'Verifies constraint record structure and mandatory rules', 'L2', () => {
     const constraints: ConstraintRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'constraint',
       constraint_id: 'con-001',
       workload_id: sampleWorkload.workload_id,
@@ -714,7 +714,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T09: Flags candidates violating mandatory constraints as infeasible
   executeTest('T09', 'Flags candidates violating mandatory constraints as infeasible', 'L2', () => {
     const candidateInfeasible: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-disallowed-region',
       workload_id: sampleWorkload.workload_id,
@@ -728,7 +728,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
     };
 
     const constraints: ConstraintRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'constraint',
       constraint_id: 'con-002',
       workload_id: sampleWorkload.workload_id,
@@ -736,14 +736,14 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
     };
 
     const objectives: ObjectiveRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'objective',
       objective_id: 'obj-001',
       workload_id: sampleWorkload.workload_id,
       weights: { carbon_weight: 0.7, cost_weight: 0.2, latency_weight: 0.1 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candidateInfeasible],
       constraints,
@@ -756,7 +756,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T10: Scores feasible candidates according to multi-objective Pareto weights
   executeTest('T10', 'Scores feasible candidates according to multi-objective Pareto weights', 'L2', () => {
     const candLowCarbon: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-low-carbon',
       workload_id: sampleWorkload.workload_id,
@@ -770,7 +770,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
     };
 
     const candHighCarbonFast: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-fast',
       workload_id: sampleWorkload.workload_id,
@@ -783,18 +783,18 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
       predicted_metrics: { carbon_emissions_grams: 220, cost_usd: 0.50, duration_seconds: 150 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candLowCarbon, candHighCarbonFast],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'con-003',
         workload_id: sampleWorkload.workload_id,
         rules: { allowed_regions: ['europe-north1', 'europe-west1'] }
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'obj-carbon-first',
         workload_id: sampleWorkload.workload_id,
@@ -808,7 +808,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T11: Records optimal feasible decision and selected candidate ID
   executeTest('T11', 'Records optimal feasible decision and selected candidate ID', 'L2', () => {
     const candA: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-a',
       workload_id: sampleWorkload.workload_id,
@@ -821,18 +821,18 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
       predicted_metrics: { carbon_emissions_grams: 50, cost_usd: 0.08, duration_seconds: 250 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candA],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'c-1',
         workload_id: sampleWorkload.workload_id,
         rules: {}
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-1',
         workload_id: sampleWorkload.workload_id,
@@ -846,7 +846,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T12: Records first-class NO_FEASIBLE_SOLUTION when all candidates breach constraints
   executeTest('T12', 'Records first-class NO_FEASIBLE_SOLUTION when all candidates breach constraints', 'L2', () => {
     const candOverBudget: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-over-budget',
       workload_id: sampleWorkload.workload_id,
@@ -859,18 +859,18 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
       predicted_metrics: { carbon_emissions_grams: 800, cost_usd: 45.0, duration_seconds: 60 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candOverBudget],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'con-strict',
         workload_id: sampleWorkload.workload_id,
         rules: { max_cost_usd: 5.0 }
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-2',
         workload_id: sampleWorkload.workload_id,
@@ -884,7 +884,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T13: Attributes per-candidate constraint failure reasons in NO_FEASIBLE_SOLUTION record
   executeTest('T13', 'Attributes per-candidate constraint failure reasons in NO_FEASIBLE_SOLUTION', 'L2', () => {
     const candSlow: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-slow',
       workload_id: sampleWorkload.workload_id,
@@ -897,18 +897,18 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
       predicted_metrics: { carbon_emissions_grams: 10, cost_usd: 0.01, duration_seconds: 3600 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candSlow],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'con-deadline',
         workload_id: sampleWorkload.workload_id,
         rules: { max_duration_seconds: 900 }
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-3',
         workload_id: sampleWorkload.workload_id,
@@ -924,7 +924,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T14: Creates action record with dispatch parameters from feasible decision
   executeTest('T14', 'Creates action record with dispatch parameters from feasible decision', 'L3', () => {
     const candidate: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-dispatch-01',
       workload_id: sampleWorkload.workload_id,
@@ -937,18 +937,18 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
       predicted_metrics: { carbon_emissions_grams: 45, cost_usd: 0.05, duration_seconds: 180 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candidate],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'c-disp',
         workload_id: sampleWorkload.workload_id,
         rules: {}
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-disp',
         workload_id: sampleWorkload.workload_id,
@@ -963,7 +963,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T15: Rejects action creation when referencing mismatched candidate with E_REF
   executeTest('T15', 'Rejects action creation when referencing mismatched candidate with E_REF', 'L3', () => {
     const candidateA: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-real',
       workload_id: sampleWorkload.workload_id,
@@ -976,18 +976,18 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
       predicted_metrics: { carbon_emissions_grams: 50, cost_usd: 0.1, duration_seconds: 200 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candidateA],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'c-ref',
         workload_id: sampleWorkload.workload_id,
         rules: {}
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-ref',
         workload_id: sampleWorkload.workload_id,
@@ -999,7 +999,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
     try {
       createActionFromDecision(decision, sampleWorkload, { ...candidateA, candidate_id: 'cand-imposter' });
     } catch (e: any) {
-      if (e instanceof OptiGreenContractError && e.code === 'E_REF') thrown = true;
+      if (e instanceof GreenOpsContractError && e.code === 'E_REF') thrown = true;
     }
     if (!thrown) throw new Error('Expected E_REF error was not thrown');
   });
@@ -1024,7 +1024,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T17: Validates outcome record schema after CI/CD job execution
   executeTest('T17', 'Validates outcome record schema after CI/CD job execution', 'L3', () => {
     const outcome: OutcomeRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'outcome',
       outcome_id: 'out-001',
       action_id: 'act-001',
@@ -1044,7 +1044,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
     let thrown = false;
     try {
       validateOutcomeRecord({
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'outcome',
         outcome_id: 'out-err',
         action_id: 'act-001',
@@ -1057,7 +1057,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
         recorded_at: new Date().toISOString()
       });
     } catch (e: any) {
-      if (e instanceof OptiGreenContractError && e.code === 'E_UNIT') thrown = true;
+      if (e instanceof GreenOpsContractError && e.code === 'E_UNIT') thrown = true;
     }
     if (!thrown) throw new Error('Expected E_UNIT error was not thrown');
   });
@@ -1065,7 +1065,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
   // T19: Creates tamper-evident SHA-256 cryptographic audit provenance chain
   executeTest('T19', 'Creates tamper-evident SHA-256 cryptographic audit provenance chain', 'L3', () => {
     const candidate: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-aud-1',
       workload_id: sampleWorkload.workload_id,
@@ -1078,18 +1078,18 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
       predicted_metrics: { carbon_emissions_grams: 30, cost_usd: 0.05, duration_seconds: 120 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candidate],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'c-aud',
         workload_id: sampleWorkload.workload_id,
         rules: {}
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-aud',
         workload_id: sampleWorkload.workload_id,
@@ -1108,7 +1108,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
     validateObservationRecord(sampleObservation);
 
     const candidates: CandidateRecord[] = [{
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-gcp-europe-north1',
       workload_id: sampleWorkload.workload_id,
@@ -1121,18 +1121,18 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
       predicted_metrics: { carbon_emissions_grams: 38, cost_usd: 0.04, duration_seconds: 190 }
     }];
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates,
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'con-e2e',
         workload_id: sampleWorkload.workload_id,
         rules: { allowed_regions: ['europe-north1'] }
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'obj-e2e',
         workload_id: sampleWorkload.workload_id,
@@ -1142,7 +1142,7 @@ export function runOptiGreenConformanceRunner(): ConformanceSuiteExecution {
 
     const action = createActionFromDecision(decision, sampleWorkload, candidates[0]);
     const outcome: OutcomeRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'outcome',
       outcome_id: 'out-e2e-01',
       action_id: action.action_id,

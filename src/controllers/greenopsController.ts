@@ -1,24 +1,24 @@
 /**
- * OptiGreen Semantic Contract & Conformance Controller
+ * GreenOps Semantic Contract & Conformance Controller
  * Executes programmatic checks T01–T20 and solves semantic contract optimization decisions.
  */
 
 import { Request, Response } from 'express';
 import {
-  solveOptiGreenDecision,
+  solveGreenOpsDecision,
   createActionFromDecision,
   createAuditProvenance,
-  OPTIGREEN_CONTRACT_VERSION,
-  OptiGreenContractError,
-  runOptiGreenConformanceRunner
-} from '../contracts/optigreenContract';
+  GREENOPS_CONTRACT_VERSION,
+  GreenOpsContractError,
+  runGreenOpsConformanceRunner
+} from '../contracts/greenopsContract';
 
 export function getConformance(req: Request, res: Response): void {
-  const liveResults = runOptiGreenConformanceRunner();
+  const liveResults = runGreenOpsConformanceRunner();
   res.json({
-    contractVersion: OPTIGREEN_CONTRACT_VERSION,
+    contractVersion: GREENOPS_CONTRACT_VERSION,
     specification: {
-      title: 'OptiGreen: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization',
+      title: 'GreenOps: A Proposed Interoperable Semantic Contract for Carbon-, Cost-, and Latency-Aware CI/CD Optimization',
       status: 'Proposed Standard Specification v1.0.0',
       domain: 'Cloud Infrastructure & Sustainable CI/CD Systems'
     },
@@ -43,12 +43,12 @@ export function solveContract(req: Request, res: Response): void {
     const { workload, observation, candidates, constraints, objectives } = req.body;
     if (!workload || !candidates || !constraints || !objectives) {
       res.status(400).json({
-        error: 'Missing required OptiGreen contract inputs (workload, candidates, constraints, objectives)'
+        error: 'Missing required GreenOps contract inputs (workload, candidates, constraints, objectives)'
       });
       return;
     }
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload,
       observation,
       candidates,
@@ -74,7 +74,7 @@ export function solveContract(req: Request, res: Response): void {
       audit
     });
   } catch (err: any) {
-    if (err instanceof OptiGreenContractError) {
+    if (err instanceof GreenOpsContractError) {
       res.status(422).json({
         error: err.message,
         code: err.code,

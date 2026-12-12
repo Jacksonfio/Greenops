@@ -1,5 +1,5 @@
 /**
- * OptiGreen Conformance Test Suite (T01 - T20)
+ * GreenOps Conformance Test Suite (T01 - T20)
  * Evaluates the 9 lifecycle records, first-class NO_FEASIBLE_SOLUTION handling,
  * error taxonomy (E_SCHEMA, E_UNIT, E_VERSION, E_CONSTRAINT, E_POLICY, E_REF),
  * and 3 conformance levels (L1, L2, L3) specified in the research paper.
@@ -7,7 +7,7 @@
 
 import { describe, it, expect } from 'vitest';
 import {
-  OPTIGREEN_CONTRACT_VERSION,
+  GREENOPS_CONTRACT_VERSION,
   WorkloadRecord,
   ObservationRecord,
   CandidateRecord,
@@ -18,17 +18,17 @@ import {
   validateObservationRecord,
   validateCandidateRecord,
   validateOutcomeRecord,
-  solveOptiGreenDecision,
+  solveGreenOpsDecision,
   createActionFromDecision,
   createAuditProvenance,
   computeRecordHash,
-  OptiGreenContractError
-} from '../src/contracts/optigreenContract';
+  GreenOpsContractError
+} from '../src/contracts/greenopsContract';
 import { evaluateCrossRegionMigration } from '../src/services/carbonDecisionEngine';
 
-describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
+describe('GreenOps Semantic Contract Conformance Suite (T01 - T20)', () => {
   const sampleWorkload: WorkloadRecord = {
-    version: OPTIGREEN_CONTRACT_VERSION,
+    version: GREENOPS_CONTRACT_VERSION,
     record_type: 'workload',
     workload_id: 'wl-prod-build-001',
     repo: 'acme/core-checkout',
@@ -49,7 +49,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T02: rejects workload record missing required fields with E_SCHEMA', () => {
     const invalidWorkload = { ...sampleWorkload, repo: undefined };
-    expect(() => validateWorkloadRecord(invalidWorkload)).toThrowError(OptiGreenContractError);
+    expect(() => validateWorkloadRecord(invalidWorkload)).toThrowError(GreenOpsContractError);
     try {
       validateWorkloadRecord(invalidWorkload);
     } catch (e: any) {
@@ -59,7 +59,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T03: rejects workload record with unsupported schema version with E_VERSION', () => {
     const wrongVersionWorkload = { ...sampleWorkload, version: '9.9.9' };
-    expect(() => validateWorkloadRecord(wrongVersionWorkload)).toThrowError(OptiGreenContractError);
+    expect(() => validateWorkloadRecord(wrongVersionWorkload)).toThrowError(GreenOpsContractError);
     try {
       validateWorkloadRecord(wrongVersionWorkload);
     } catch (e: any) {
@@ -69,7 +69,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T04: validates conforming observation record with valid carbon intensity', () => {
     const observation: ObservationRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'observation',
       observation_id: 'obs-001',
       timestamp: new Date().toISOString(),
@@ -89,7 +89,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T05: rejects observation record with invalid measurement unit with E_UNIT', () => {
     const invalidObservation = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'observation',
       observation_id: 'obs-002',
       timestamp: new Date().toISOString(),
@@ -99,7 +99,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
         unit: 'lbs-CO2/MWh' // Invalid unit!
       }
     };
-    expect(() => validateObservationRecord(invalidObservation)).toThrowError(OptiGreenContractError);
+    expect(() => validateObservationRecord(invalidObservation)).toThrowError(GreenOpsContractError);
     try {
       validateObservationRecord(invalidObservation);
     } catch (e: any) {
@@ -112,7 +112,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
   // ---------------------------------------------------------------------------
   it('T06: generates candidate records spanning 4 execution dimensions', () => {
     const candidate: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-eu-north1-spot',
       workload_id: sampleWorkload.workload_id,
@@ -136,7 +136,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T07: validates candidate record schema integrity', () => {
     const candidate: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-001',
       workload_id: sampleWorkload.workload_id,
@@ -157,7 +157,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T08: verifies constraint record structure and mandatory rules', () => {
     const constraints: ConstraintRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'constraint',
       constraint_id: 'con-001',
       workload_id: sampleWorkload.workload_id,
@@ -173,7 +173,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T09: flags candidates violating mandatory constraints as infeasible', () => {
     const candidateInfeasible: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-disallowed-region',
       workload_id: sampleWorkload.workload_id,
@@ -187,7 +187,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     };
 
     const constraints: ConstraintRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'constraint',
       constraint_id: 'con-002',
       workload_id: sampleWorkload.workload_id,
@@ -195,14 +195,14 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     };
 
     const objectives: ObjectiveRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'objective',
       objective_id: 'obj-001',
       workload_id: sampleWorkload.workload_id,
       weights: { carbon_weight: 0.7, cost_weight: 0.2, latency_weight: 0.1 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candidateInfeasible],
       constraints,
@@ -216,7 +216,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T10: scores feasible candidates according to multi-objective Pareto weights', () => {
     const candLowCarbon: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-low-carbon',
       workload_id: sampleWorkload.workload_id,
@@ -230,7 +230,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     };
 
     const candHighCarbonFast: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-fast',
       workload_id: sampleWorkload.workload_id,
@@ -244,7 +244,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     };
 
     const constraints: ConstraintRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'constraint',
       constraint_id: 'con-003',
       workload_id: sampleWorkload.workload_id,
@@ -252,14 +252,14 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     };
 
     const carbonFirstObjectives: ObjectiveRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'objective',
       objective_id: 'obj-carbon-first',
       workload_id: sampleWorkload.workload_id,
       weights: { carbon_weight: 0.8, cost_weight: 0.1, latency_weight: 0.1 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candLowCarbon, candHighCarbonFast],
       constraints,
@@ -273,7 +273,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T11: records optimal feasible decision and selected candidate ID', () => {
     const candA: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-a',
       workload_id: sampleWorkload.workload_id,
@@ -286,18 +286,18 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
       predicted_metrics: { carbon_emissions_grams: 50, cost_usd: 0.08, duration_seconds: 250 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candA],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'c-1',
         workload_id: sampleWorkload.workload_id,
         rules: {}
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-1',
         workload_id: sampleWorkload.workload_id,
@@ -311,7 +311,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T12: records first-class NO_FEASIBLE_SOLUTION when all candidates breach constraints', () => {
     const candOverBudget: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-over-budget',
       workload_id: sampleWorkload.workload_id,
@@ -325,19 +325,19 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     };
 
     const strictConstraints: ConstraintRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'constraint',
       constraint_id: 'con-strict',
       workload_id: sampleWorkload.workload_id,
       rules: { max_cost_usd: 5.0 } // Caps at $5.00
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candOverBudget],
       constraints: strictConstraints,
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-2',
         workload_id: sampleWorkload.workload_id,
@@ -351,7 +351,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T13: attributes per-candidate constraint failure reasons in NO_FEASIBLE_SOLUTION record', () => {
     const candSlow: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-slow',
       workload_id: sampleWorkload.workload_id,
@@ -365,19 +365,19 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     };
 
     const deadlineConstraints: ConstraintRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'constraint',
       constraint_id: 'con-deadline',
       workload_id: sampleWorkload.workload_id,
       rules: { max_duration_seconds: 900 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candSlow],
       constraints: deadlineConstraints,
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-3',
         workload_id: sampleWorkload.workload_id,
@@ -397,7 +397,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
   // ---------------------------------------------------------------------------
   it('T14: creates action record with dispatch parameters from feasible decision', () => {
     const candidate: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-dispatch-01',
       workload_id: sampleWorkload.workload_id,
@@ -410,18 +410,18 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
       predicted_metrics: { carbon_emissions_grams: 45, cost_usd: 0.05, duration_seconds: 180 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candidate],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'c-disp',
         workload_id: sampleWorkload.workload_id,
         rules: {}
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-disp',
         workload_id: sampleWorkload.workload_id,
@@ -433,12 +433,12 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     expect(action.record_type).toBe('action');
     expect(action.dispatch_status).toBe('DISPATCHED');
     expect(action.target_region).toBe('europe-west1');
-    expect(action.environment_overrides.OPTIGREEN_REGION).toBe('europe-west1');
+    expect(action.environment_overrides.GREENOPS_REGION).toBe('europe-west1');
   });
 
   it('T15: rejects action creation when referencing mismatched candidate with E_REF', () => {
     const candidateA: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-real',
       workload_id: sampleWorkload.workload_id,
@@ -451,18 +451,18 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
       predicted_metrics: { carbon_emissions_grams: 50, cost_usd: 0.1, duration_seconds: 200 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candidateA],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'c-ref',
         workload_id: sampleWorkload.workload_id,
         rules: {}
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-ref',
         workload_id: sampleWorkload.workload_id,
@@ -471,7 +471,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     });
 
     const wrongCandidate = { ...candidateA, candidate_id: 'cand-imposter' };
-    expect(() => createActionFromDecision(decision, sampleWorkload, wrongCandidate)).toThrowError(OptiGreenContractError);
+    expect(() => createActionFromDecision(decision, sampleWorkload, wrongCandidate)).toThrowError(GreenOpsContractError);
     try {
       createActionFromDecision(decision, sampleWorkload, wrongCandidate);
     } catch (e: any) {
@@ -498,7 +498,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T17: validates outcome record schema after CI/CD job execution', () => {
     const outcome: OutcomeRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'outcome',
       outcome_id: 'out-001',
       action_id: 'act-001',
@@ -517,7 +517,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T18: rejects outcome record with negative energy or emissions with E_UNIT', () => {
     const invalidOutcome = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'outcome',
       outcome_id: 'out-err',
       action_id: 'act-001',
@@ -530,7 +530,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
       recorded_at: new Date().toISOString()
     };
 
-    expect(() => validateOutcomeRecord(invalidOutcome)).toThrowError(OptiGreenContractError);
+    expect(() => validateOutcomeRecord(invalidOutcome)).toThrowError(GreenOpsContractError);
     try {
       validateOutcomeRecord(invalidOutcome);
     } catch (e: any) {
@@ -540,7 +540,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
   it('T19: creates tamper-evident SHA-256 cryptographic audit provenance chain', () => {
     const candidate: CandidateRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'candidate',
       candidate_id: 'cand-aud-1',
       workload_id: sampleWorkload.workload_id,
@@ -553,18 +553,18 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
       predicted_metrics: { carbon_emissions_grams: 30, cost_usd: 0.05, duration_seconds: 120 }
     };
 
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates: [candidate],
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'c-aud',
         workload_id: sampleWorkload.workload_id,
         rules: {}
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'o-aud',
         workload_id: sampleWorkload.workload_id,
@@ -588,7 +588,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     // 2. Candidate generation & observation (L1 -> L2)
     const candidates: CandidateRecord[] = [
       {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'candidate',
         candidate_id: 'cand-gcp-europe-north1',
         workload_id: sampleWorkload.workload_id,
@@ -603,18 +603,18 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
     ];
 
     // 3. Multi-objective decision (L2)
-    const decision = solveOptiGreenDecision({
+    const decision = solveGreenOpsDecision({
       workload: sampleWorkload,
       candidates,
       constraints: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'constraint',
         constraint_id: 'con-e2e',
         workload_id: sampleWorkload.workload_id,
         rules: { allowed_regions: ['europe-north1'] }
       },
       objectives: {
-        version: OPTIGREEN_CONTRACT_VERSION,
+        version: GREENOPS_CONTRACT_VERSION,
         record_type: 'objective',
         objective_id: 'obj-e2e',
         workload_id: sampleWorkload.workload_id,
@@ -629,7 +629,7 @@ describe('OptiGreen Semantic Contract Conformance Suite (T01 - T20)', () => {
 
     // 5. Outcome capture (L3)
     const outcome: OutcomeRecord = {
-      version: OPTIGREEN_CONTRACT_VERSION,
+      version: GREENOPS_CONTRACT_VERSION,
       record_type: 'outcome',
       outcome_id: 'out-e2e-01',
       action_id: action.action_id,

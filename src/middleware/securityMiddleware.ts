@@ -1,5 +1,5 @@
 /**
- * OptiGreen Security & Webhook Signature Middleware
+ * GreenOps Security & Webhook Signature Middleware
  * 
  * Protects mutating endpoints against unauthorized access:
  * - Validates GitHub webhook HMAC SHA-256 signatures (`X-Hub-Signature-256`) when configured.
@@ -51,12 +51,12 @@ export function verifyWebhookSignature(req: Request, res: Response, next: NextFu
   }
 
   // Set verified security header for audit trails
-  res.setHeader('X-OptiGreen-Security', secret ? 'HMAC_VERIFIED' : 'DEMO_SANDBOX_OPEN');
+  res.setHeader('X-GreenOps-Security', secret ? 'HMAC_VERIFIED' : 'DEMO_SANDBOX_OPEN');
   next();
 }
 
 export function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
-  const adminApiKey = process.env.OPTIGREEN_ADMIN_KEY || process.env.API_SECRET_KEY;
+  const adminApiKey = process.env.GREENOPS_ADMIN_KEY || process.env.API_SECRET_KEY;
   // Fail-closed security model:
   // If an admin key is configured, enforce Bearer token verification by default.
   // Bypass is ONLY permitted if DEMO_MODE === 'true' is explicitly set.
@@ -84,6 +84,6 @@ export function requireAdminAuth(req: Request, res: Response, next: NextFunction
     }
   }
 
-  res.setHeader('X-OptiGreen-Auth', adminApiKey && !isExplicitDemo ? 'AUTHENTICATED' : 'DEMO_MODE_ALLOWED');
+  res.setHeader('X-GreenOps-Auth', adminApiKey && !isExplicitDemo ? 'AUTHENTICATED' : 'DEMO_MODE_ALLOWED');
   next();
 }

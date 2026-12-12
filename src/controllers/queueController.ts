@@ -1,5 +1,5 @@
 /**
- * OptiGreen Queue Controller
+ * GreenOps Queue Controller
  * Handles queuing, deployment dispatch, cancellation, threshold adjustment,
  * EventBridge triggers, and critical-path Gemini tool-calling candidate rerouting.
  */
@@ -19,7 +19,7 @@ export async function getQueue(req: Request, res: Response): Promise<void> {
   const queue = globalDb.getQueue();
   const threshold = globalDb.getSettings().threshold;
   const isStrictProduction = process.env.NODE_ENV === 'production' && process.env.DEMO_MODE !== 'true';
-  const adminApiKey = process.env.OPTIGREEN_ADMIN_KEY || process.env.API_SECRET_KEY;
+  const adminApiKey = process.env.GREENOPS_ADMIN_KEY || process.env.API_SECRET_KEY;
   const authHeader = req.headers['authorization'];
   const hasValidAuth = Boolean(
     !adminApiKey || 
@@ -272,7 +272,7 @@ export async function enqueueWorkload(req: Request, res: Response): Promise<void
 
   let notificationPayload = null;
   if (!isBelow) {
-    const overrideUrl = `https://optigreen-368696905831.asia-south1.run.app/api/queue/${workloadId}/override`;
+    const overrideUrl = `https://greenops-368696905831.asia-south1.run.app/api/queue/${workloadId}/override`;
     const notificationContext = {
       workloadId,
       repo: workloadRepo,

@@ -1,5 +1,5 @@
 # ==============================================================================
-# Google Cloud Build Pipeline for OptiGreen
+# Google Cloud Build Pipeline for GreenOps
 # Managed via Google Cloud Console
 # ==============================================================================
 
@@ -19,16 +19,16 @@ steps:
     args:
       - 'build'
       - '-t'
-      - 'gcr.io/$PROJECT_ID/optigreen:$COMMIT_SHA'
+      - 'gcr.io/$PROJECT_ID/greenops:$COMMIT_SHA'
       - '-t'
-      - 'gcr.io/$PROJECT_ID/optigreen:latest'
+      - 'gcr.io/$PROJECT_ID/greenops:latest'
       - '.'
 
   # 3. Push container image to Google Container Registry / Artifact Registry
   - name: 'gcr.io/cloud-builders/docker'
     args:
       - 'push'
-      - 'gcr.io/$PROJECT_ID/optigreen:$COMMIT_SHA'
+      - 'gcr.io/$PROJECT_ID/greenops:$COMMIT_SHA'
 
   # 4. Deploy to Google Cloud Run (Serverless container runtime in Google Cloud Console)
   - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
@@ -36,16 +36,16 @@ steps:
     args:
       - 'run'
       - 'deploy'
-      - 'optigreen-scheduler'
-      - '--image=gcr.io/$PROJECT_ID/optigreen:$COMMIT_SHA'
+      - 'greenops-scheduler'
+      - '--image=gcr.io/$PROJECT_ID/greenops:$COMMIT_SHA'
       - '--region=us-central1'
       - '--platform=managed'
       - '--allow-unauthenticated'
       - '--set-env-vars=NODE_ENV=production'
 
 images:
-  - 'gcr.io/$PROJECT_ID/optigreen:$COMMIT_SHA'
-  - 'gcr.io/$PROJECT_ID/optigreen:latest'
+  - 'gcr.io/$PROJECT_ID/greenops:$COMMIT_SHA'
+  - 'gcr.io/$PROJECT_ID/greenops:latest'
 
 options:
   logging: CLOUD_LOGGING_ONLY

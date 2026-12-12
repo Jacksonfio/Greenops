@@ -1,5 +1,5 @@
 /**
- * OptiGreen Gemini AI Controller
+ * GreenOps Gemini AI Controller
  * Handles interactive Copilot conversations, multi-turn tool-calling,
  * and AI sustainability advisories.
  */
