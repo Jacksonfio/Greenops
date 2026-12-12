@@ -215,7 +215,7 @@ Rather than asserting theoretical savings, GreenOps's decision engine was empiri
 
 ### 📺 Official Video Walkthrough & Live Demo
 
-[![Watch GreenOps Platform Demo](https://img.youtube.com/vi/oRBP14U7Qec/maxresdefault.jpg)](https://www.youtube.com/watch?v=oRBP14U7Qec)
+[![Watch GreenOps Platform Demo](public/greenops_demo_banner.jpg)](https://www.youtube.com/watch?v=oRBP14U7Qec)
 
 > 🎥 **Direct Video Link:** [**https://www.youtube.com/watch?v=oRBP14U7Qec**](https://www.youtube.com/watch?v=oRBP14U7Qec)  
 > ⚡ **Demo Coverage:** Real-time GitHub webhook interception, live 17-region electricity grid telemetry, Gemini AI sustainability advisory, mathematical Pareto egress cost vs. carbon arbitrage evaluation, speculative pre-building, and tamper-evident SHA-256 CSRD ESG audit ledger verification.
