@@ -4,7 +4,7 @@
 
 ### **Carbon-Aware CI/CD Middleware, SLA Policy Engine & ESG Compliance Ledger**
 
-*Dynamically intercept, optimize, and route cloud compute workloads to the greenest global AWS regions based on real-time electricity grid carbon intensity ($gCO_2eq/kWh$) powered by Google Gemini 2.5 Flash.*
+*Dynamically intercept, optimize, and route cloud compute workloads to the greenest global regions based on real-time electricity grid carbon intensity ($gCO_2eq/kWh$) using a 50/50 Dual-AI Architecture: **Cloudflare Workers AI** at the edge + **Google Gemini 2.5 Flash** autonomous tool calling.*
 
 ---
 
@@ -398,15 +398,17 @@ const response = await ai.models.generateContent({
 
 ---
 
-## 🟠 Unified Cloudflare Workers + Workers AI + Google Gemini Architecture
+## 🟠 50/50 Dual-AI Unified Architecture: Cloudflare Workers + Workers AI & Google Gemini
 
-GreenOps runs both on **Cloudflare's unified developer platform** (`src/worker.ts` + `wrangler.jsonc`) and **Google Cloud Run**, combining **Cloudflare Workers AI** edge inference with **Google Gemini 2.5 Flash** autonomous tool calling:
+GreenOps runs on **Cloudflare's unified developer platform** (`src/worker.ts` + `wrangler.jsonc`) and **Google Cloud Run**, pairing **50% Cloudflare Workers AI** edge inference with **50% Google Gemini 2.5 Flash** autonomous tool calling:
 
-* **Single Unified Edge Deployment (`wrangler deploy`):** Serves the built React 19 SPA (`./dist` via Workers Static Assets) and all `/api/*` REST endpoints from one Worker across Cloudflare's global edge network.
-* **Serverless Edge AI (`env.AI.run`):**
-  * **Edge Classifier (`@cf/meta/llama-3.1-8b-instruct`):** Classifies incoming CI/CD webhooks (`EDGE_FAST_PATH`, `REROUTE_CANDIDATE`, `DEFER_TO_SOLAR_WINDOW`) directly at the edge PoP.
+* **Single Unified Edge Deployment (`wrangler deploy`):** Serves the built React 19 SPA (`./dist` via Workers Static Assets), REST APIs, Workers AI, and KV persistence from one Worker across Cloudflare's global edge network.
+* **50% Cloudflare Workers AI (Edge PoP Intelligence via `env.AI.run`):**
+  * **Edge Classifier (`@cf/meta/llama-3.1-8b-instruct`):** Classifies incoming CI/CD webhooks (`EDGE_FAST_PATH`, `REROUTE_CANDIDATE`, `DEFER_TO_SOLAR_WINDOW`) directly at the nearest Cloudflare PoP (`request.cf.colo`).
   * **Edge Reasoning (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`):** Powers `/api/ai-optimize` and `/api/cloudflare/copilot` with structured JSON carbon advisories.
-* **Hybrid Gemini Tool Calling:** When `GEMINI_API_KEY` is configured as a Cloudflare Worker secret (`wrangler secret put GEMINI_API_KEY`), GreenOps also invokes Google Gemini 2.5 Flash for multi-turn autonomous tool calling (`inspectRegionalGridTelemetry`, `evaluateWanEgressVeto`, `dispatchWorkloadMigration`, `escalateP1Hotfix`).
+* **50% Google Gemini 2.5 Flash (Multi-Turn Tool Calling):** Executes 4 native `FunctionDeclaration` tools (`inspectRegionalGridTelemetry`, `evaluateWanEgressVeto`, `dispatchWorkloadMigration`, `escalateP1Hotfix`) on the critical path.
+* **Novel Innovation — Dual-AI Edge-to-Cloud Consensus Arbiter (`POST /api/ai-consensus`):**
+  * Runs **Cloudflare Workers AI** and **Google Gemini 2.5 Flash** in parallel on the same workload, computes an **Agreement Score (0–100%)** (`UNANIMOUS_GREEN_CONSENSUS` vs. `PARTIAL_CONVERGENCE` vs. `DIVERGENT_REVIEW_REQUIRED`), and provides automatic cross-provider failover if either AI hits rate limits.
 * **Edge Persistence (`GREENOPS_KV`):** Optional Cloudflare KV binding (`GREENOPS_KV`) persists queue state, carbon thresholds, and SHA-256 CSRD audit blocks across edge invocations.
 
 ```bash

@@ -144,4 +144,29 @@ describe('Cloudflare Workers & Workers AI Integration', () => {
     });
     expect(copilotRes.reply).toContain('GreenOps Edge Copilot');
   });
+
+  it('executes 50/50 Dual-AI Consensus (Cloudflare Workers AI + Google Gemini) via /api/ai-consensus', async () => {
+    const env: WorkerEnv = { AI: createMockWorkersAi() };
+    const req = new Request('https://greenops.workers.dev/api/ai-consensus', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        repo: 'greenops/core-api',
+        branch: 'main',
+        originRegion: 'ap-south-1',
+        slaTier: 'P2_FEATURE',
+        threshold: 250,
+        artifactSizeGb: 2.5
+      })
+    });
+
+    const res = await worker.fetch(req, env);
+    expect(res.status).toBe(200);
+    const json = (await res.json()) as any;
+    expect(json.agreementScore).toBeGreaterThanOrEqual(50);
+    expect(json.cloudflareBranch.provider).toBe('cloudflare-workers-ai');
+    expect(json.cloudflareBranch.optimalRegion).toBe('eu-north-1');
+    expect(json.geminiBranch).toBeDefined();
+    expect(json.consensusStatus).toMatch(/UNANIMOUS_GREEN_CONSENSUS|PARTIAL_CONVERGENCE|DIVERGENT_REVIEW_REQUIRED/);
+  });
 });

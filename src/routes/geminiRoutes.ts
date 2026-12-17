@@ -3,11 +3,12 @@
  */
 
 import { Router } from 'express';
-import { handleCopilot, handleAiOptimize } from '../controllers/geminiController';
+import { handleCopilot, handleAiOptimize, handleDualAiConsensus } from '../controllers/geminiController';
 
 const router = Router();
 
 router.post('/gemini/copilot', handleCopilot);
 router.post('/ai-optimize', handleAiOptimize);
+router.post('/ai-consensus', handleDualAiConsensus);
 
 export default router;

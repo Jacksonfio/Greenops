@@ -37,6 +37,7 @@ import {
   solveGreenOpsDecision,
   SolveDecisionInput
 } from './contracts/greenopsContract';
+import { runDualAiConsensus, DualAiConsensusInput } from './services/dualAiConsensusService';
 
 export interface WorkerKvNamespace {
   get(key: string, type?: 'text' | 'json'): Promise<any>;
@@ -334,6 +335,13 @@ export default {
 
         const workersAiResult = await runWorkersAiCarbonAdvisory(env.AI, body);
         return jsonResponse(workersAiResult);
+      }
+
+      // 4b. 50/50 Dual-AI Consensus (Cloudflare Workers AI + Google Gemini 2.5 Flash)
+      if (path === '/api/ai-consensus' && request.method === 'POST') {
+        const body = (await request.json().catch(() => ({}))) as DualAiConsensusInput;
+        const consensus = await runDualAiConsensus({ ...body, edgeColo: cfColo }, env.AI);
+        return jsonResponse(consensus);
       }
 
       // 5. Unified Copilot (Workers AI + Gemini)

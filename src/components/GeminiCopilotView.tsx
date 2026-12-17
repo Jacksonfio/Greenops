@@ -33,6 +33,31 @@ export const GeminiCopilotView: React.FC = () => {
   const [inputPrompt, setInputPrompt] = useState('');
   const [loading, setLoading] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [consensusLoading, setConsensusLoading] = useState(false);
+  const [consensusResult, setConsensusResult] = useState<any>(null);
+
+  const handleRunDualConsensus = async () => {
+    setConsensusLoading(true);
+    try {
+      const res = await fetch('/api/ai-consensus', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          repo: 'greenops/core-pipeline',
+          branch: 'main',
+          originRegion: 'ap-south-1',
+          slaTier: 'P2_FEATURE',
+          threshold: 250,
+          artifactSizeGb: 2.5
+        })
+      });
+      if (res.ok) {
+        setConsensusResult(await res.json());
+      }
+    } finally {
+      setConsensusLoading(false);
+    }
+  };
 
   const [messages, setMessages] = useState<Message[]>([
     {
@@ -191,19 +216,19 @@ jobs:
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-code bg-[#00FF41]/20 text-[#00FF41] border border-[#00FF41]/30">
-                GOOGLE GEMINI 2.5 / 3.0 POWERED
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-code bg-[#F38020]/20 text-[#F38020] border border-[#F38020]/30">
+                CLOUDFLARE WORKERS AI (50%)
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-code bg-[#3B82F6]/20 text-[#3B82F6] border border-[#3B82F6]/30">
-                BUILD WITH GEMINI — CHENNAI
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-code bg-[#00FF41]/20 text-[#00FF41] border border-[#00FF41]/30">
+                GOOGLE GEMINI 2.5 FLASH (50%)
               </span>
             </div>
             <h2 className="font-headline text-2xl font-bold text-white flex items-center gap-2">
               <Sparkles className="w-6 h-6 text-[#00FF41] fill-current" />
-              <span>GreenOps Gemini Intelligence Copilot</span>
+              <span>GreenOps Dual-AI Copilot & Edge Consensus</span>
             </h2>
             <p className="font-body text-xs text-[#A1A1AA] max-w-2xl mt-1">
-              Personalized DevOps natural language advisory, deep semantic specification synthesis of the GreenOps contract, and autonomous carbon-aware code generation.
+              Hybrid 50/50 orchestration combining Cloudflare Workers AI edge inference with Google Gemini 2.5 Flash autonomous tool calling, semantic contract synthesis, and carbon-aware IaC generation.
             </p>
           </div>
 
@@ -244,6 +269,64 @@ jobs:
             </button>
           </div>
         </div>
+      </div>
+
+      {/* 50/50 Dual-AI Consensus Panel (Cloudflare Workers AI + Google Gemini) */}
+      <div className="bg-[#141414] border border-[#2A2A2A] rounded-2xl p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 className="font-headline text-sm font-bold text-white flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#F38020]" />
+              <span>50/50 Dual-AI Edge-to-Cloud Consensus Arbiter</span>
+            </h3>
+            <p className="text-xs text-[#A1A1AA] mt-0.5">
+              Runs Cloudflare Workers AI (edge PoP) and Google Gemini 2.5 Flash (tool-calling) in parallel to cross-verify green routing.
+            </p>
+          </div>
+          <button
+            onClick={handleRunDualConsensus}
+            disabled={consensusLoading}
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#F38020] to-[#00FF41] text-black font-bold text-xs hover:opacity-90 transition-all disabled:opacity-50 shrink-0"
+          >
+            {consensusLoading ? 'Running Dual-AI...' : 'Run 50/50 Consensus'}
+          </button>
+        </div>
+
+        {consensusResult && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-[#2A2A2A]">
+            <div className="bg-[#0A0A0A] border border-[#F38020]/30 rounded-xl p-3.5 space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-code font-bold text-[#F38020]">CLOUDFLARE WORKERS AI (50%)</span>
+                <span className="text-[10px] font-code text-[#A1A1AA]">{consensusResult.cloudflareBranch?.latencyMs}ms • PoP {consensusResult.edgeColo}</span>
+              </div>
+              <div className="text-xs text-white font-semibold">
+                Region: <span className="text-[#F38020]">{consensusResult.cloudflareBranch?.optimalRegion}</span> • {consensusResult.cloudflareBranch?.classification}
+              </div>
+              <p className="text-[11px] text-[#A1A1AA]">{consensusResult.cloudflareBranch?.recommendation}</p>
+            </div>
+
+            <div className="bg-[#0A0A0A] border border-[#00FF41]/30 rounded-xl p-3.5 space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-code font-bold text-[#00FF41]">GOOGLE GEMINI 2.5 FLASH (50%)</span>
+                <span className="text-[10px] font-code text-[#A1A1AA]">{consensusResult.geminiBranch?.latencyMs}ms • {consensusResult.geminiBranch?.toolCallsExecuted} tools</span>
+              </div>
+              <div className="text-xs text-white font-semibold">
+                Region: <span className="text-[#00FF41]">{consensusResult.geminiBranch?.optimalRegion}</span> • {consensusResult.geminiBranch?.action}
+              </div>
+              <p className="text-[11px] text-[#A1A1AA]">{consensusResult.geminiBranch?.reasoning}</p>
+            </div>
+
+            <div className="md:col-span-2 bg-[#0A0A0A] border border-[#2A2A2A] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="text-xs text-white">
+                <span className="font-code font-bold text-[#00FF41]">{consensusResult.consensusStatus}</span>
+                <span className="text-[#A1A1AA] ml-2">{consensusResult.arbitrationSummary}</span>
+              </div>
+              <span className="px-2.5 py-1 rounded-lg bg-[#00FF41]/15 text-[#00FF41] font-code text-xs font-bold shrink-0">
+                {consensusResult.agreementScore}% Agreement
+              </span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Preset Prompt Chips */}
