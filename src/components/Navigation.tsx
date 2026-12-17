@@ -46,7 +46,7 @@ export const SideNavBar: React.FC<NavigationProps> = ({
 }) => {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'gemini-copilot', label: 'Gemini Copilot', icon: Sparkles },
+    { id: 'gemini-copilot', label: 'Dual-AI Copilot', icon: Sparkles },
     { id: 'deployments', label: 'Deployments', icon: Rocket },
     { id: 'speculative-cache', label: 'Speculative Cache', icon: Cpu },
     { id: 'pareto-optimizer', label: 'Pareto Cost/Carbon', icon: Sliders },

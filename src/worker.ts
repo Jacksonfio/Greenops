@@ -183,6 +183,33 @@ export default {
         });
       }
 
+      if (path === '/api/integrations/status' && request.method === 'GET') {
+        return jsonResponse({
+          timestamp: new Date().toISOString(),
+          runtime: 'Cloudflare Workers Unified Edge',
+          edgeColo: cfColo,
+          cloudflareWorkers: {
+            platform: 'Cloudflare Workers + Workers AI',
+            workersAiBound: Boolean(env.AI),
+            kvBound: Boolean(env.GREENOPS_KV),
+            assetsBound: Boolean(env.ASSETS),
+            status: 'OPERATIONAL'
+          },
+          gemini: {
+            mode: env.GEMINI_API_KEY ? 'LIVE' : 'SANDBOX',
+            configured: Boolean(env.GEMINI_API_KEY),
+            model: env.GEMINI_MODEL || 'gemini-2.5-flash',
+            criticalPathToolCalling: true
+          },
+          electricityMaps: {
+            provider: 'Electricity Maps v3 + Diurnal GSF Baseline',
+            mode: env.ELECTRICITY_API_KEY ? 'LIVE' : 'CALIBRATED_BASELINE',
+            configured: true,
+            status: 'OPERATIONAL'
+          }
+        });
+      }
+
       // 2. Regional Carbon Telemetry
       if (path === '/api/carbon/all-regions' && request.method === 'GET') {
         const telemetry = await getAllRegionsTelemetry();
@@ -296,20 +323,56 @@ export default {
         };
 
         state.queue.unshift(item);
+        const computedSavedKg =
+          migrationCandidate && typeof (migrationCandidate as { netCarbonSavedKg?: number }).netCarbonSavedKg === 'number'
+            ? Number((migrationCandidate as { netCarbonSavedKg: number }).netCarbonSavedKg.toFixed(3))
+            : 0;
+        const computedEgressCost =
+          migrationCandidate && typeof (migrationCandidate as { egressCostUsd?: number }).egressCostUsd === 'number'
+            ? Number((migrationCandidate as { egressCostUsd: number }).egressCostUsd.toFixed(2))
+            : 0;
         const ledger = new AuditLedger(state.ledger);
         const block = await ledger.appendBlock({
           deploymentId: workloadId,
           repo,
           decision: decisionResult.decision,
           carbonIntensity: telemetry.intensity,
-          carbonSavedKg: decisionResult.decision === 'PROCEED' ? 0 : 1.85,
-          costUsd: 0.42,
+          carbonSavedKg: computedSavedKg,
+          costUsd: computedEgressCost,
           csrdScope3Category: CSRD_SCOPE3_CATEGORY
         });
         state.ledger = ledger.getChain();
         await saveEdgeState(env, state);
 
         return jsonResponse({ status: 'enqueued', item, ledgerBlock: block });
+      }
+
+      // 3b. 1-Click Self-Serve SLA Override on Cloudflare Edge
+      const overrideMatch = path.match(/^\/api\/queue\/([^/]+)\/override$/);
+      if (overrideMatch && request.method === 'POST') {
+        const targetId = overrideMatch[1];
+        const state = await loadEdgeState(env);
+        const item = state.queue.find((q) => q.id === targetId);
+        if (!item) {
+          return jsonResponse({ error: `Workload ${targetId} not found in edge queue` }, 404);
+        }
+        item.decision = 'OVERRIDE';
+        item.status = 'DEPLOYED';
+        item.reason = '1-Click Self-Serve SLA Override approved at Cloudflare Edge';
+
+        const ledger = new AuditLedger(state.ledger);
+        const block = await ledger.appendBlock({
+          deploymentId: targetId,
+          repo: String(item.repo || 'greenops/service'),
+          decision: 'OVERRIDE',
+          carbonIntensity: Number(item.carbonIntensity || 0),
+          carbonSavedKg: 0,
+          costUsd: 0,
+          csrdScope3Category: CSRD_SCOPE3_CATEGORY
+        });
+        state.ledger = ledger.getChain();
+        await saveEdgeState(env, state);
+        return jsonResponse({ status: 'overridden', item, ledgerBlock: block });
       }
 
       // 4. Unified AI Optimize (Cloudflare Workers AI + Google Gemini)

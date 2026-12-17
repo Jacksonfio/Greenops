@@ -17,7 +17,15 @@ import {
   EnqueueWorkloadContext
 } from './geminiService';
 import { getServerSideRegionIntensity } from './regionalCarbonService';
-import { SlaTier } from './carbonDecisionEngine';
+import { SlaTier, evaluateCrossRegionMigration } from './carbonDecisionEngine';
+
+async function sha256Hex(payload: string): Promise<string> {
+  const bytes = new TextEncoder().encode(payload);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
 
 export interface DualAiConsensusInput {
   repo?: string;
@@ -55,6 +63,7 @@ export interface DualAiConsensusResult {
     latencyMs: number;
   };
   arbitrationSummary: string;
+  consensusHash: string;
   timestamp: string;
 }
 
@@ -166,6 +175,41 @@ export async function runDualAiConsensus(
       ? originRegion
       : geminiRegion || cfRegion;
 
+  const targetIntensity =
+    selectedRegion === geminiRegion
+      ? geminiOut.res.candidateIntensity
+      : telemetry.intensity;
+
+  const paretoEval =
+    selectedRegion !== originRegion
+      ? evaluateCrossRegionMigration({
+          originRegion,
+          originIntensity: telemetry.intensity,
+          targetRegion: selectedRegion,
+          targetIntensity,
+          artifactSizeGb,
+          computeHours: 1.5
+        })
+      : null;
+
+  const estimatedSavingsKg = paretoEval
+    ? Number(paretoEval.netCarbonSavedKg.toFixed(3))
+    : cfOut.advisory.potentialSavingsKg;
+
+  const timestamp = new Date().toISOString();
+  const consensusHash = await sha256Hex(
+    JSON.stringify({
+      repo,
+      originRegion,
+      selectedRegion,
+      cfRegion,
+      geminiRegion,
+      agreementScore,
+      estimatedSavingsKg,
+      timestamp
+    })
+  );
+
   const arbitrationSummary =
     consensusStatus === 'UNANIMOUS_GREEN_CONSENSUS'
       ? `Both Cloudflare Workers AI (${cfOut.advisory.provider}) and Google Gemini 2.5 Flash (${geminiOut.res.modeStatus}) independently converged on ${selectedRegion} (${agreementScore}% consensus).`
@@ -176,7 +220,7 @@ export async function runDualAiConsensus(
     agreementScore,
     selectedRegion,
     recommendedAction,
-    estimatedSavingsKg: cfOut.advisory.potentialSavingsKg,
+    estimatedSavingsKg,
     edgeColo,
     cloudflareBranch: {
       provider: cfOut.advisory.provider,
@@ -197,6 +241,7 @@ export async function runDualAiConsensus(
       latencyMs: geminiOut.latencyMs
     },
     arbitrationSummary,
-    timestamp: new Date().toISOString()
+    consensusHash,
+    timestamp
   };
 }

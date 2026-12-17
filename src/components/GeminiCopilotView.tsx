@@ -320,6 +320,11 @@ jobs:
               <div className="text-xs text-white">
                 <span className="font-code font-bold text-[#00FF41]">{consensusResult.consensusStatus}</span>
                 <span className="text-[#A1A1AA] ml-2">{consensusResult.arbitrationSummary}</span>
+                {consensusResult.consensusHash && (
+                  <div className="text-[10px] font-code text-[#71717A] mt-1">
+                    SHA-256 Proof: {String(consensusResult.consensusHash).slice(0, 24)}...
+                  </div>
+                )}
               </div>
               <span className="px-2.5 py-1 rounded-lg bg-[#00FF41]/15 text-[#00FF41] font-code text-xs font-bold shrink-0">
                 {consensusResult.agreementScore}% Agreement

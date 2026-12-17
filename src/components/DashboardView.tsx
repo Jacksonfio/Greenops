@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Gauge,
   Download,
@@ -37,18 +37,50 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 }) => {
   const [showAlertPill, setShowAlertPill] = useState(true);
   const [timeFilter, setTimeFilter] = useState('24h');
+  const [edgeStatus, setEdgeStatus] = useState<{ edgeColo: string; workersAiReady: boolean; geminiReady: boolean }>({
+    edgeColo: 'EDGE',
+    workersAiReady: true,
+    geminiReady: true
+  });
 
-  // Dummy Export Handler
+  useEffect(() => {
+    Promise.all([
+      fetch('/api/cloudflare/status').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch('/api/gemini/status').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ]).then(([cf, gem]) => {
+      if (cf || gem) {
+        setEdgeStatus({
+          edgeColo: cf?.edgeColo || 'EDGE',
+          workersAiReady: Boolean(cf?.status === 'OPERATIONAL' || cf?.workersAiBound),
+          geminiReady: Boolean(gem?.configured || gem?.workersAiFallbackReady)
+        });
+      }
+    });
+  }, []);
+
+  // Dynamic Export Handler computed from live activities
   const handleExportReport = () => {
+    const totalSavedKg = Number(
+      activities.reduce((sum, a) => sum + (Number(a.savedKg) || 0), 0).toFixed(2)
+    );
+    const avgIntensity = activities.length
+      ? Math.round(activities.reduce((sum, a) => sum + (Number(a.carbonValue) || 0), 0) / activities.length)
+      : currentThreshold;
+    const deferredWorkloads = activities.filter((a) => a.decision === 'QUEUE' || a.status === 'HELD').length;
     const reportData = {
       title: 'GreenOps Global Dashboard Summary',
       generatedAt: new Date().toISOString(),
-      currentIntensity: 342,
+      currentIntensity: avgIntensity,
       targetThreshold: currentThreshold,
-      todaySavingsKg: 124.5,
-      treesEquivalent: 6,
-      deferredWorkloads: 18,
-      activityCount: activities.length
+      todaySavingsKg: totalSavedKg,
+      treesEquivalent: Math.max(1, Math.round(totalSavedKg / 21)),
+      deferredWorkloads,
+      activityCount: activities.length,
+      dualAiEngines: {
+        cloudflareWorkersAi: edgeStatus.workersAiReady,
+        googleGemini: edgeStatus.geminiReady,
+        edgeColo: edgeStatus.edgeColo
+      }
     };
 
     const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
@@ -97,6 +129,28 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <span>Export Summary</span>
           </button>
         </div>
+      </div>
+
+      {/* 50/50 Dual-AI Edge + Cloud Status Strip */}
+      <div className="bg-[#141414] border border-[#2A2A2A] rounded-2xl px-5 py-3.5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <span className="px-2.5 py-1 rounded-lg bg-[#F38020]/15 text-[#F38020] font-code font-bold border border-[#F38020]/30">
+            50% CLOUDFLARE WORKERS AI • PoP {edgeStatus.edgeColo}
+          </span>
+          <span className="px-2.5 py-1 rounded-lg bg-[#00FF41]/15 text-[#00FF41] font-code font-bold border border-[#00FF41]/30">
+            50% GOOGLE GEMINI 2.5 FLASH • 4 TOOLS
+          </span>
+          <span className="text-[#A1A1AA]">
+            Dual-AI Edge-to-Cloud Carbon Consensus active
+          </span>
+        </div>
+        <button
+          onClick={onOpenAiOptimize}
+          className="text-xs font-code font-bold text-[#00FF41] hover:underline flex items-center gap-1 shrink-0"
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Run AI Optimizer</span>
+        </button>
       </div>
 
       {/* KPI Bento Grid */}

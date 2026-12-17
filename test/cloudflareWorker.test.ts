@@ -167,6 +167,38 @@ describe('Cloudflare Workers & Workers AI Integration', () => {
     expect(json.cloudflareBranch.provider).toBe('cloudflare-workers-ai');
     expect(json.cloudflareBranch.optimalRegion).toBe('eu-north-1');
     expect(json.geminiBranch).toBeDefined();
+    expect(json.consensusHash).toMatch(/^[a-f0-9]{64}$/);
+    expect(json.estimatedSavingsKg).toBeGreaterThan(0);
     expect(json.consensusStatus).toMatch(/UNANIMOUS_GREEN_CONSENSUS|PARTIAL_CONVERGENCE|DIVERGENT_REVIEW_REQUIRED/);
+  });
+
+  it('supports /api/integrations/status and 1-click /api/queue/:id/override on Cloudflare Worker', async () => {
+    const env: WorkerEnv = { AI: createMockWorkersAi(), GEMINI_API_KEY: 'test-key' };
+
+    const intRes = await worker.fetch(new Request('https://greenops.workers.dev/api/integrations/status'), env);
+    expect(intRes.status).toBe(200);
+    const intJson = (await intRes.json()) as any;
+    expect(intJson.cloudflareWorkers.workersAiBound).toBe(true);
+    expect(intJson.gemini.configured).toBe(true);
+
+    const enqRes = await worker.fetch(
+      new Request('https://greenops.workers.dev/api/queue/enqueue', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ repo: 'greenops/edge-override', awsRegion: 'ap-south-1', slaTier: 'P2_FEATURE' })
+      }),
+      env
+    );
+    const enqJson = (await enqRes.json()) as any;
+    expect(enqJson.ledgerBlock.carbonSavedKg).toBeGreaterThan(0);
+
+    const ovrRes = await worker.fetch(
+      new Request(`https://greenops.workers.dev/api/queue/${enqJson.item.id}/override`, { method: 'POST' }),
+      env
+    );
+    expect(ovrRes.status).toBe(200);
+    const ovrJson = (await ovrRes.json()) as any;
+    expect(ovrJson.status).toBe('overridden');
+    expect(ovrJson.item.decision).toBe('OVERRIDE');
   });
 });
