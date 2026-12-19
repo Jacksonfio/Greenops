@@ -17,7 +17,6 @@
 [![Vitest](https://img.shields.io/badge/Vitest-3.2%20(90%2F90%20Passed)-729B1B?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![GreenOps Paper](https://img.shields.io/badge/Semantic_Contract-T01--T20%20(20%2F20%20Passed)-059669?style=for-the-badge)](src/contracts/greenopsContract.ts)
 [![Durable Persistence](https://img.shields.io/badge/Storage-Local%20ACID%20Disk-10B981?style=for-the-badge&logo=sqlite&logoColor=white)](src/services/persistentDatabase.ts)
-[![Watch Video Demo](https://img.shields.io/badge/YouTube-Watch%20Video%20Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=oRBP14U7Qec)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 
 </div>
@@ -42,7 +41,6 @@ All endpoints are live on Google Cloud Run in `asia-south1`, support universal `
 | **Gemini 2.5 Flash Autonomous Tool Status** | [`https://greenops-368696905831.asia-south1.run.app/api/gemini/status`](https://greenops-368696905831.asia-south1.run.app/api/gemini/status) | `GET` | JSON | 🟢 Live |
 | **Runner Adapter & Execution Telemetry** | [`https://greenops-368696905831.asia-south1.run.app/api/runner/executions`](https://greenops-368696905831.asia-south1.run.app/api/runner/executions) | `GET` | JSON | 🟢 Live |
 | **Formal Semantic Contract Conformance** | [`https://greenops-368696905831.asia-south1.run.app/api/greenops/conformance`](https://greenops-368696905831.asia-south1.run.app/api/greenops/conformance) | `GET` | JSON | 🟢 Live |
-| **Video Walkthrough & Platform Demo** | [`https://www.youtube.com/watch?v=oRBP14U7Qec`](https://www.youtube.com/watch?v=oRBP14U7Qec) | Video | YouTube | 🟢 HD Demo |
 
 ---
 
@@ -212,14 +210,11 @@ Rather than asserting theoretical savings, GreenOps's decision engine was empiri
 
 ---
 
-## 🎬 Presentation & Demo
+## 🎬 Presentation & Platform Overview
 
-### 📺 Official Video Walkthrough & Live Demo
+![GreenOps Platform Banner](public/greenops_demo_banner.jpg)
 
-[![Watch GreenOps Platform Demo](public/greenops_demo_banner.jpg)](https://www.youtube.com/watch?v=oRBP14U7Qec)
-
-> 🎥 **Direct Video Link:** [**https://www.youtube.com/watch?v=oRBP14U7Qec**](https://www.youtube.com/watch?v=oRBP14U7Qec)  
-> ⚡ **Demo Coverage:** Real-time GitHub webhook interception, live 17-region electricity grid telemetry, Gemini AI sustainability advisory, mathematical Pareto egress cost vs. carbon arbitrage evaluation, speculative pre-building, and tamper-evident SHA-256 CSRD ESG audit ledger verification.
+> ⚡ **Platform Coverage:** Real-time GitHub webhook interception, live 17-region electricity grid telemetry, 50/50 Cloudflare Workers AI + Google Gemini 2.5 Flash consensus, mathematical Pareto egress cost vs. carbon arbitrage evaluation, speculative pre-building, and tamper-evident SHA-256 CSRD ESG audit ledger verification.
 
 ---
 
