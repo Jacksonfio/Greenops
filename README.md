@@ -14,7 +14,7 @@
 [![Google Cloud Run](https://img.shields.io/badge/Google_Cloud-Cloud%20Run%20%7C%20Cloud%20Build-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white)](https://cloud.google.com/run)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%2B%20Workers%20AI-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
 [![Google Gemini](https://img.shields.io/badge/Google_Gemini-2.5_Flash_%7C_Autonomous_Tools-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
-[![Vitest](https://img.shields.io/badge/Vitest-3.2%20(90%2F90%20Passed)-729B1B?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-3.2%20(100%2F100%20Passed)-729B1B?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![GreenOps Paper](https://img.shields.io/badge/Semantic_Contract-T01--T20%20(20%2F20%20Passed)-059669?style=for-the-badge)](src/contracts/greenopsContract.ts)
 [![Durable Persistence](https://img.shields.io/badge/Storage-Local%20ACID%20Disk-10B981?style=for-the-badge&logo=sqlite&logoColor=white)](src/services/persistentDatabase.ts)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
@@ -25,7 +25,7 @@
 > **[https://greenops-368696905831.asia-south1.run.app/](https://greenops-368696905831.asia-south1.run.app/)**  
 > *Fully managed serverless microservice running in `asia-south1` (Mumbai) with live Google Gemini 2.5 Flash autonomous tool calling on the workload critical path.*
 
-### 📡 Verifiable Live Machine-Readable Endpoints (For Hackathon Judges & AI Evaluators)
+### 📡 Live Machine-Readable Endpoints
 
 All endpoints are live on Google Cloud Run in `asia-south1`, support universal `Access-Control-Allow-Origin: *` CORS headers, and return instant structured JSON:
 
@@ -52,7 +52,7 @@ All endpoints are live on Google Cloud Run in `asia-south1`, support universal `
 - [🌍 Potential Impact & Real-World Feasibility](#-potential-impact--real-world-feasibility)
 - [🤖 Use of Google Gemini](#-use-of-google-gemini)
 - [🎬 Presentation & Demo](#-presentation--demo)
-- [💡 Innovation & Wow Factor](#-innovation--wow-factor)
+- [💡 Innovation & Architecture Highlights](#-innovation--architecture-highlights)
 - [⚠️ Production vs. Sandbox Dual-Mode Architecture](#️-production-vs-sandbox-dual-mode-architecture)
 - [☁️ Enterprise Cloud Constraints & Production Feasibility](#️-enterprise-cloud-constraints--production-feasibility)
 - [System Architecture](#-system-architecture)
@@ -161,7 +161,7 @@ GreenOps is fully deployed and operational on **Google Cloud Platform (GCP)**:
 ## 🌍 Potential Impact & Real-World Feasibility
 
 ### 1. The Scale of the Problem
-* According to the **International Energy Agency (IEA) Electricity 2024 Report**, global data center electricity consumption was estimated at **~460 TWh in 2022** and is projected to reach **650 to 1,050 TWh by 2026** (comparable to the electricity consumption of Germany or Japan), accelerated by cloud CI/CD pipelines, container compilation, and continuous AI model fine-tuning.
+* According to the **International Energy Agency (IEA) Electricity 2024 Report**, global data center electricity consumption was estimated at **~460 TWh in 2022** and is projected to reach **620 to 1,050 TWh by 2026** (comparable to the electricity consumption of Germany or Japan), accelerated by cloud CI/CD pipelines, container compilation, and continuous AI model fine-tuning.
 * Under the European Union **Corporate Sustainability Reporting Directive (CSRD)** and global ESG mandates, enterprise software companies must audit and report **Scope 3 Category 1 (Purchased Cloud Services & Compute)** emissions. Non-compliance carries severe regulatory financial penalties and investor divestment risks.
 
 ### 2. Worked Engineering Derivation: How Teams Cut Emissions
@@ -177,7 +177,7 @@ All models apply a standardized hyperscaler **PUE of 1.15** across all enterpris
 * **GreenOps Reroute (Stockholm `eu-north-1` / 25 gCO₂eq/kWh):** $0.0719\text{ kWh} \times 25\text{ g} = \mathbf{1.8\text{ gCO}_2\text{eq}}$
 * **Net Reduction per Microservice Build:** $\mathbf{93.9\%}$ emissions avoided for that build.
 
-#### Profile B: Heavy Batch / ML Integration Test Job (16 vCPU, 64 GB RAM, 2.5 kW / 1.5 Hours)
+#### Profile B: Heavy Batch / ML Training Cluster Job (Multi-GPU/CPU Cluster, 2.5 kW / 1.5 Hours)
 * **Energy Consumption:** $2.5\text{ kW} \times 1.5\text{ h} \times 1.15 = \mathbf{4.3125\text{ kWh}}$
 * **Baseline (Frankfurt `eu-central-1` / 412 gCO₂eq/kWh):** $4.3125\text{ kWh} \times 412\text{ g} = \mathbf{1,776.8\text{ gCO}_2\text{eq (1.78 kg)}}$
 * **GreenOps Reroute (Stockholm `eu-north-1` / 25 gCO₂eq/kWh):** $4.3125\text{ kWh} \times 25\text{ g} = \mathbf{107.8\text{ gCO}_2\text{eq (0.11 kg)}}$
@@ -234,7 +234,7 @@ Rather than asserting theoretical savings, GreenOps's decision engine was empiri
 
 ---
 
-## 💡 Innovation & Wow Factor
+## 💡 Innovation & Architecture Highlights
 
 ### Feature Comparison with Existing Tooling
 
@@ -266,7 +266,7 @@ The live integration status is inspectable anytime at `GET /api/integrations/sta
 | **Runner Execution Protocol** | Runner Adapter receiving dispatches and tracking 8-stage lifecycle to remote workers | Safe local demonstration runner calculating exact duration, kWh energy & carbon emission |
 | **AWS SQS** | Real queue dispatch & receipt via `@aws-sdk/client-sqs` (`SendMessageCommand`) | Local priority sandbox queue returning explicit `status: "SIMULATED_LOCAL_DISPATCH"` |
 | **Database Persistence** | Multi-region Google Cloud Firestore synchronization (`isDurable: true`) | Ephemeral container disk JSON storage transparently reporting `isDurable: false` |
-| **ESG Audit Ledger** | Real cryptographic SHA-256 Merkle block chain served at `GET /api/ledger` | **Identical**: Cryptographic hash chaining is always live and verified locally |
+| **ESG Audit Ledger** | Real cryptographic SHA-256 linear hash chain served at `GET /api/ledger` | **Identical**: Cryptographic hash chaining is always live and verified by the ledger service |
 
 ---
 
@@ -401,7 +401,7 @@ GreenOps runs on **Cloudflare's unified developer platform** (`src/worker.ts` + 
 * **50% Cloudflare Workers AI (Edge PoP Intelligence via `env.AI.run`):**
   * **Edge Classifier (`@cf/meta/llama-3.1-8b-instruct`):** Classifies incoming CI/CD webhooks (`EDGE_FAST_PATH`, `REROUTE_CANDIDATE`, `DEFER_TO_SOLAR_WINDOW`) directly at the nearest Cloudflare PoP (`request.cf.colo`).
   * **Edge Reasoning (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`):** Powers `/api/ai-optimize` and `/api/cloudflare/copilot` with structured JSON carbon advisories.
-* **50% Google Gemini 2.5 Flash (Multi-Turn Tool Calling):** Executes 4 native `FunctionDeclaration` tools (`inspectRegionalGridTelemetry`, `evaluateWanEgressVeto`, `dispatchWorkloadMigration`, `escalateP1Hotfix`) on the critical path.
+* **50% Google Gemini 2.5 Flash (Multi-Turn Tool Calling):** Executes 8 native `FunctionDeclaration` tools (`inspectRegionalGridTelemetry`, `evaluateWanEgressVeto`, `dispatchWorkloadMigration`, `escalateP1Hotfix`, `evaluateCrossRegionMigration`, `queryRegionalGridTelemetry`, `inspectPersistentWorkloadQueue`, `dispatchWorkloadNow`) across critical-path rerouting (`POST /api/queue/enqueue`) and interactive Copilot/optimization (`/api/ai-optimize`, `/api/gemini/copilot`, `/api/ai-consensus`).
 * **Novel Innovation — Dual-AI Edge-to-Cloud Consensus Arbiter (`POST /api/ai-consensus`):**
   * Runs **Cloudflare Workers AI** and **Google Gemini 2.5 Flash** in parallel on the same workload, computes an **Agreement Score (0–100%)** (`UNANIMOUS_GREEN_CONSENSUS` vs. `PARTIAL_CONVERGENCE` vs. `DIVERGENT_REVIEW_REQUIRED`), and provides automatic cross-provider failover if either AI hits rate limits.
 * **Edge Persistence (`GREENOPS_KV`):** Optional Cloudflare KV binding (`GREENOPS_KV`) persists queue state, carbon thresholds, and SHA-256 CSRD audit blocks across edge invocations.
@@ -455,7 +455,7 @@ Here is how GreenOps architecturally resolves these real-world constraints:
 │    is factored into Pareto developer wait-time constraints.           │
 │                                                                        │
 │ 5. PR Merge Probability Gate for Speculative Pre-Building (>= 85%):    │
-│    ML/heuristic scoring on commit churn, PR draft state, and author    │
+│    Heuristic scoring on commit churn, PR draft state, and author      │
 │    merge history prevents speculative compute waste on abandoned PRs. │
 │                                                                        │
 │ 6. Developer Ergonomics: Transparent PR Bot & 1-Click Self-Serve Override:│
@@ -642,7 +642,7 @@ GreenOps includes production-grade integration artifacts directly inside the rep
 
 ## 🧪 Testing & Reliability
 
-The platform contains a dedicated **Vitest 3** test suite located in `test/`, with **87 passed unit, integration, and conformance tests across 11 test suites**:
+The platform contains a dedicated **Vitest 3** test suite located in `test/`, with **100 passed unit, integration, and conformance tests across 12 test suites**:
 
 ```bash
 npm test
@@ -655,7 +655,8 @@ npm test
 * **`test/carbonDecisionEngine.test.ts` (11 tests)**: Verifies PROCEED decisions, HELD queues, P1 hotfixes, P2 60-min SLA auto-escalation, boundary math, and **Pareto Egress vs. Carbon Arbitrage** (vetoing migrations where bandwidth costs exceed emissions value).
 * **`test/geminiCriticalPath.test.ts` (8 tests)**: Verifies Google Gemini 2.5 Flash active tool calling on the deployment critical path, handling live dynamic reroutes, SLA overrides, and error fallbacks.
 * **`test/deploymentInterceptor.test.ts` (7 tests)**: Verifies exponential backoff calculations, retry recovery, maximum retry exhaustion, circuit-breaker tripping, open state rejection, and manual state reset.
-* **`test/auditLedger.test.ts` (5 tests)**: Verifies cryptographic SHA-256 block creation, parent hash chaining, chain integrity verification, and deliberate tamper detection.
+* **`test/auditLedger.test.ts` (6 tests)**: Verifies cryptographic SHA-256 block creation, parent hash chaining, chain integrity verification, and deliberate tamper detection.
+* **`test/cloudflareWorker.test.ts` (8 tests)**: Verifies the Cloudflare Worker `fetch` router, Workers AI edge inference, KV persistence, 1-click SLA override, 50/50 Dual-AI Consensus (`consensusHash`), Multimodal Vision Audit, and GitHub Actions dispatch.
 * **`test/awsSqsClient.test.ts` (5 tests)**: Tests dual-mode runtime detection (`LIVE` vs `SANDBOX`), simulated message generation, and AWS SDK v3 SQS dispatch behavior.
 * **`test/googleCloudClient.test.ts` (4 tests)**: Verifies Google Cloud Pub/Sub pipeline fanout, Cloud Run metadata detection, and Artifact Registry container deployment.
 * **`test/persistentDatabase.test.ts` (4 tests)**: Verifies atomic serialization, ACID safety, and Cloud Run single-writer persistence behavior across simulated reboots.
@@ -832,6 +833,11 @@ greenops-scheduler/
 │   ├── contracts/
 │   │   └── greenopsContract.ts       # 9 semantic records, NO_FEASIBLE_SOLUTION, L1-L3 & error taxonomy
 │   ├── services/
+│   │   ├── geminiService.ts           # Google Gemini 2.5 Flash SDK & 8 autonomous tools
+│   │   ├── cloudflareAiService.ts     # Cloudflare Workers AI edge classifier & reasoning
+│   │   ├── dualAiConsensusService.ts  # 50/50 Cloudflare + Gemini consensus with SHA-256 proof
+│   │   ├── visionAuditService.ts      # Multimodal Vision Audit (Gemini inlineData + Workers AI)
+│   │   ├── githubRunnerService.ts     # Real GitHub Actions workflow_dispatch & commit status
 │   │   ├── carbonDecisionEngine.ts    # SLA decision engine, Data Affinity matrix & Pareto egress solver
 │   │   ├── historicalGridService.ts   # 24-hour verified historical grid telemetry replay service
 │   │   ├── prMergeClassifier.ts       # PR merge probability classifier (>= 85% speculative pre-build gate)
@@ -856,21 +862,24 @@ greenops-scheduler/
 │       ├── PipelineProfilerModal.tsx  # Per-step energy profiler
 │       ├── QueueView.tsx              # Live SQS queue viewer
 │       └── SpeculativeCacheView.tsx   # Speculative pre-build cache
+│   └── worker.ts                      # Unified Cloudflare Worker entrypoint (SPA + API + AI)
 ├── test/
 │   ├── conformanceSuite.test.ts       # T01-T20 GreenOps paper conformance tests (20 passed)
-│   ├── enterpriseDrawbacks.test.ts    # 5 enterprise cloud dilemma tests (10 passed)
-│   ├── apiEndpoints.test.ts           # REST API & solver integration tests (12 passed)
+│   ├── apiEndpoints.test.ts           # REST API & solver integration tests (16 passed)
 │   ├── carbonDecisionEngine.test.ts   # SLA policy & Pareto arbitrage tests (11 passed)
+│   ├── enterpriseDrawbacks.test.ts    # 5 enterprise cloud dilemma tests (10 passed)
 │   ├── geminiCriticalPath.test.ts     # Gemini critical-path tool calling tests (8 passed)
+│   ├── cloudflareWorker.test.ts       # Cloudflare Worker, Workers AI & Consensus tests (8 passed)
 │   ├── deploymentInterceptor.test.ts  # Circuit breaker & backoff tests (7 passed)
-│   ├── auditLedger.test.ts            # SHA-256 chaining & tamper tests (5 passed)
+│   ├── auditLedger.test.ts            # SHA-256 chaining & tamper tests (6 passed)
 │   ├── awsSqsClient.test.ts           # Dual-mode SQS client tests (5 passed)
 │   ├── googleCloudClient.test.ts      # Cloud Run & Pub/Sub event tests (4 passed)
 │   ├── persistentDatabase.test.ts     # ACID disk durability tests (4 passed)
 │   └── empiricalSimulation.test.ts    # 1,000-workload Pareto simulation test (1 passed)
 ├── .env.example                       # Environment template with dual-mode docs
 ├── package.json                       # Dependencies & scripts
-├── server.ts                          # Express backend & Gemini 2.5 Flash router
+├── server.ts                          # Express backend & Vite dev/prod server
+├── wrangler.jsonc                     # Cloudflare Workers + Workers AI + Assets config
 ├── tsconfig.json                      # TypeScript config
 ├── vite.config.ts                     # Vite bundler config
 └── vitest.config.ts                   # Vitest unit test runner config
@@ -941,7 +950,7 @@ In the interest of full technical transparency, GreenOps explicitly documents it
    * For horizontally autoscaled deployments across multi-instance container replicas, state synchronization and pipeline fan-out are governed via Google Cloud Firestore and Cloud Pub/Sub (`infra/terraform/gcp_main.tf`).
 2. **Energy & Carbon Modeling Assumptions**:
    * **Workload Profile A (Microservice CI/CD Runner)**: Modeled at **250 W (0.25 kW)** for a standard 4 vCPU / 16 GB compute node running for **15 minutes (0.25 h)** = **0.0719 kWh**.
-   * **Workload Profile B (Heavy Batch / ML Job)**: Modeled at **2,500 W (2.5 kW)** for a 16 vCPU / 64 GB test cluster running for **90 minutes (1.5 h)** = **4.3125 kWh**.
+   * **Workload Profile B (Heavy Batch / ML Cluster Job)**: Modeled at **2,500 W (2.5 kW)** for a multi-node GPU/CPU cluster running for **90 minutes (1.5 h)** = **4.3125 kWh**.
    * **Data Center PUE**: Standardized to **1.15** (cloud hyperscaler average) across all modeled global regions.
    * **Marginal Fossil Grid Baseline**: Calibrated to **480 gCO₂eq/kWh** for calculating verified carbon abatement deltas.
 3. **Telemetry & Dual-Mode Execution**:

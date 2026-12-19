@@ -103,7 +103,8 @@ export async function getServerSideRegionIntensity(region: string): Promise<{ in
   if (apiKey) {
     try {
       const res = await fetch(`https://api.electricitymaps.com/v3/carbon-intensity/latest?zone=${reg.zoneKey}`, {
-        headers: { 'auth-token': apiKey }
+        headers: { 'auth-token': apiKey },
+        signal: AbortSignal.timeout(1500)
       });
       if (res.ok) {
         const data = await res.json();
@@ -113,7 +114,28 @@ export async function getServerSideRegionIntensity(region: string): Promise<{ in
         }
       }
     } catch {
-      // Fall through to deterministic calibrated regional model
+      // Fall through to public UK National Grid or deterministic calibrated regional model
+    }
+  }
+
+  // Zero-key live UK National Grid telemetry for eu-west-2 (GB)
+  if (reg.zoneKey === 'GB') {
+    try {
+      const ukRes = await fetch('https://api.carbonintensity.org.uk/intensity', {
+        signal: AbortSignal.timeout(1500)
+      });
+      if (ukRes.ok) {
+        const ukData = await ukRes.json() as {
+          data?: Array<{ intensity?: { actual?: number; forecast?: number } }>;
+        };
+        const liveVal = ukData?.data?.[0]?.intensity?.actual ?? ukData?.data?.[0]?.intensity?.forecast;
+        if (typeof liveVal === 'number') {
+          telemetryCache.set(reg.zoneKey, { intensity: liveVal, updatedAt: Date.now() });
+          return { intensity: liveVal, isLive: true, regionName: reg.regionName };
+        }
+      }
+    } catch {
+      // Fall through to deterministic baseline if offline
     }
   }
 

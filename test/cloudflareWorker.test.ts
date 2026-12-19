@@ -201,4 +201,53 @@ describe('Cloudflare Workers & Workers AI Integration', () => {
     expect(ovrJson.status).toBe('overridden');
     expect(ovrJson.item.decision).toBe('OVERRIDE');
   });
+
+  it('executes Multimodal Vision Audit (/api/ai-vision-audit) and GitHub Runner Dispatch (/api/runner/github-dispatch)', async () => {
+    const visionAi: WorkersAiBinding = {
+      async run(model: string) {
+        if (model.includes('vision')) {
+          return { description: 'Detected multi-stage Dockerfile targeting us-east-1; recommend eu-north-1.' };
+        }
+        return { response: '{}' };
+      }
+    };
+
+    const env: WorkerEnv = { AI: visionAi };
+    const visionRes = await worker.fetch(
+      new Request('https://greenops.workers.dev/api/ai-vision-audit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          imageBase64: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+          mimeType: 'image/png',
+          prompt: 'Audit this architecture diagram'
+        })
+      }),
+      env
+    );
+    expect(visionRes.status).toBe(200);
+    const visionJson = (await visionRes.json()) as any;
+    expect(visionJson.executedLive).toBe(true);
+    expect(visionJson.provider).toBe('cloudflare-workers-ai-vision');
+    expect(visionJson.cloudflareAnalysis).toContain('Dockerfile');
+
+    const ghRes = await worker.fetch(
+      new Request('https://greenops.workers.dev/api/runner/github-dispatch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          repo: 'Jacksonfio/Greenops',
+          targetRegion: 'eu-north-1',
+          carbonIntensity: 25,
+          decision: 'REROUTED'
+        })
+      }),
+      env
+    );
+    expect(ghRes.status).toBe(200);
+    const ghJson = (await ghRes.json()) as any;
+    expect(ghJson.repository).toBe('Jacksonfio/Greenops');
+    expect(ghJson.executedLive).toBe(false);
+    expect(ghJson.error).toContain('GITHUB_TOKEN');
+  });
 });

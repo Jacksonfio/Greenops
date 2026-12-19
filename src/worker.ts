@@ -38,6 +38,8 @@ import {
   SolveDecisionInput
 } from './contracts/greenopsContract';
 import { runDualAiConsensus, DualAiConsensusInput } from './services/dualAiConsensusService';
+import { runMultimodalVisionAudit, VisionAuditInput } from './services/visionAuditService';
+import { dispatchRealGitHubWorkflow, GitHubDispatchInput } from './services/githubRunnerService';
 
 export interface WorkerKvNamespace {
   get(key: string, type?: 'text' | 'json'): Promise<any>;
@@ -55,6 +57,7 @@ export interface WorkerEnv {
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   ELECTRICITY_API_KEY?: string;
+  GITHUB_TOKEN?: string;
   DEMO_MODE?: string;
 }
 
@@ -178,7 +181,11 @@ export default {
             'inspectRegionalGridTelemetry',
             'evaluateWanEgressVeto',
             'dispatchWorkloadMigration',
-            'escalateP1Hotfix'
+            'escalateP1Hotfix',
+            'evaluateCrossRegionMigration',
+            'queryRegionalGridTelemetry',
+            'inspectPersistentWorkloadQueue',
+            'dispatchWorkloadNow'
           ]
         });
       }
@@ -405,6 +412,39 @@ export default {
         const body = (await request.json().catch(() => ({}))) as DualAiConsensusInput;
         const consensus = await runDualAiConsensus({ ...body, edgeColo: cfColo }, env.AI);
         return jsonResponse(consensus);
+      }
+
+      // 4c. Real Multimodal Vision Audit (Gemini 2.5 Flash + Cloudflare Workers AI Vision)
+      if (path === '/api/ai-vision-audit' && request.method === 'POST') {
+        const body = (await request.json().catch(() => ({}))) as Partial<VisionAuditInput>;
+        if (!body.imageBase64) {
+          return jsonResponse({ error: 'Missing required field: imageBase64' }, 400);
+        }
+        const visionRes = await runMultimodalVisionAudit(
+          { imageBase64: body.imageBase64, mimeType: body.mimeType, prompt: body.prompt },
+          { geminiApiKey: env.GEMINI_API_KEY, aiBinding: env.AI }
+        );
+        return jsonResponse(visionRes);
+      }
+
+      // 4d. Real GitHub Actions Runner Dispatch & Commit Status
+      if (path === '/api/runner/github-dispatch' && request.method === 'POST') {
+        const body = (await request.json().catch(() => ({}))) as Partial<GitHubDispatchInput>;
+        if (!body.repo || !body.targetRegion) {
+          return jsonResponse({ error: 'Missing required fields: repo and targetRegion' }, 400);
+        }
+        const ghRes = await dispatchRealGitHubWorkflow({
+          owner: body.owner,
+          repo: body.repo,
+          workflowId: body.workflowId,
+          ref: body.ref,
+          commitSha: body.commitSha,
+          targetRegion: body.targetRegion,
+          carbonIntensity: Number(body.carbonIntensity ?? 25),
+          decision: String(body.decision || 'REROUTED'),
+          token: env.GITHUB_TOKEN
+        });
+        return jsonResponse(ghRes);
       }
 
       // 5. Unified Copilot (Workers AI + Gemini)
