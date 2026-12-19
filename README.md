@@ -354,12 +354,12 @@ A critical security anti-pattern in production AI systems is invoking AI SDKs fr
   * For open hackathon evaluations and sandbox judging, the system supports `DEMO_MODE=true`. When `DEMO_MODE=true` is explicitly configured, administrative endpoints remain open to judges without requiring authentication tokens. Outside explicit demo mode, endpoints fail closed.
   * Inbound GitHub webhooks verify raw-byte HMAC SHA-256 signatures (`X-Hub-Signature-256`) when `WEBHOOK_SECRET` is configured.
 
-### 2. Two-Tier Hybrid Architecture (Deterministic Edge Gate + Gemini 2.5 Flash Macro-Scheduler)
-A naive AI architecture forces every single git commit to block on a 1500ms LLM round-trip, degrading developer velocity and wasting compute. GreenOps adopts an **industry-standard two-tier hybrid architecture**:
-* **Tier 1 — Sub-Millisecond Deterministic Edge Gate (< 5ms):**
-  When a webhook hits `POST /api/queue/enqueue`, the deterministic SLA engine ([`carbonDecisionEngine.ts`](src/services/carbonDecisionEngine.ts)) evaluates threshold boundaries, SLA policies (`P1_HOTFIX` 0ms override, `P2_FEATURE` 60-min limit), and Pareto arbitrage math in under 5 milliseconds. Workloads are instantly queued or deployed without waiting for network LLM latency.
-* **Tier 2 — Google Gemini 2.5 Flash Strategic Macro-Optimizer:**
-  Gemini 2.5 Flash operates at the macro orchestration layer (`POST /api/ai-optimize` and `POST /api/gemini/copilot`). As queued workloads accumulate across the multi-cloud topology, Gemini continuously analyzes grid trends, queue backlogs, and multi-region routing trade-offs.
+### 2. Two-Tier Hybrid Architecture (Fast-Path Edge Gate + Critical-Path Gemini Rerouting)
+A naive AI architecture forces every single green commit and P1 hotfix to block on an LLM round-trip, degrading developer velocity. GreenOps adopts a **two-tier hybrid architecture** that matches the live code in `src/controllers/queueController.ts` and `src/worker.ts`:
+* **Tier 1 — Sub-Millisecond Fast-Path Edge Gate (< 5ms):**
+  When a webhook hits `POST /api/queue/enqueue` and the origin grid is already below the carbon threshold (or the job is a `P1_HOTFIX`), [`carbonDecisionEngine.ts`](src/services/carbonDecisionEngine.ts) approves `PROCEED` / `OVERRIDE` in under 5 milliseconds without blocking on an LLM call.
+* **Tier 2 — Critical-Path Gemini Tool Calling & Macro-Optimization:**
+  When an incoming job on `POST /api/queue/enqueue` breaches the carbon threshold (or sets `includeAiAdvice: true`), Gemini 2.5 Flash executes autonomous tool calling (`proposeCandidateRerouting`) on the critical path to evaluate candidate green regions and WAN egress vetoes—with deterministic fallback if an API timeout or quota limit occurs. Gemini also powers `POST /api/ai-optimize`, `POST /api/gemini/copilot`, `POST /api/ai-consensus`, and `POST /api/ai-vision-audit`.
 
 ### 3. Deterministic Structured JSON Schema Enforcement
 GreenOps enforces **Google Gemini's native structured JSON outputs** via `Type.OBJECT`:
